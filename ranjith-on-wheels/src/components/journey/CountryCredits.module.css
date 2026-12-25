@@ -6,8 +6,6 @@
 .summary {
   cursor: pointer;
   font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-soft);
   list-style: none;
 }

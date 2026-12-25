@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { journeyCountries } from "@/content/journey";
+import { resolveMedia } from "@/lib/media";
 import { site } from "@/content/site";
 import { JourneyGateway } from "@/components/chapter/JourneyGateway";
 import { JourneyArchive } from "@/components/journey/JourneyArchive";
@@ -13,14 +15,16 @@ export default function JourneyPage() {
   return (
     <>
       <section className={styles.hero}>
-        <h1 className={styles.headline}>The full journey, country by country.</h1>
+        <h1 className={styles.headline}>Every country, in the order he rode them.</h1>
         <p className={styles.lede}>
-          {site.countryCount} countries, {site.distanceKm.toLocaleString()}
-          + kilometres. Search or filter by chapter to open any country&apos;s chapter.
+          {site.distanceKm.toLocaleString()}+ kilometres and {site.countryCount} countries, by his own count.{" "}
+          {journeyCountries.length} of them have a chapter here so far.
         </p>
       </section>
       <JourneyGateway />
-      <JourneyArchive />
+      <JourneyArchive
+        photographed={journeyCountries.filter((country) => resolveMedia(country).hero).map((country) => country.slug)}
+      />
     </>
   );
 }

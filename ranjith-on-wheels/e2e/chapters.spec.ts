@@ -25,6 +25,16 @@ const countries: Array<{ slug: string; name: string }> = [
   { slug: "hungary", name: "Hungary" },
   { slug: "slovakia", name: "Slovakia" },
   { slug: "czech-republic", name: "Czech Republic" },
+  { slug: "romania", name: "Romania" },
+  { slug: "serbia", name: "Serbia" },
+  { slug: "bulgaria", name: "Bulgaria" },
+  { slug: "greece", name: "Greece" },
+  { slug: "turkey", name: "Turkey" },
+  { slug: "kuwait", name: "Kuwait" },
+  { slug: "saudi-arabia", name: "Saudi Arabia" },
+  { slug: "bahrain", name: "Bahrain" },
+  { slug: "qatar", name: "Qatar" },
+  { slug: "united-arab-emirates", name: "United Arab Emirates" },
 ];
 
 // Which optional pages each chapter has data for — the same coverage
@@ -42,9 +52,18 @@ const optional: Record<string, string[]> = {
   taiwan: ["road", "environment", "signature"],
   mongolia: ["discovery", "signature"],
 };
+// Countries with a summary but no full story: it shows as plain notes.
+const NOTES = [
+  "south-korea",
+  "slovenia",
+  "croatia",
+  "hungary",
+  "slovakia",
+  ...countries.slice(countries.findIndex((c) => c.slug === "czech-republic")).map((c) => c.slug),
+];
 const OPTIONAL_IDS = ["road", "environment", "discovery", "memory", "signature"];
 
-test.describe("the 24 chapters", () => {
+test.describe("the 34 chapters", () => {
   for (const { slug, name } of countries) {
     test(`${name}: complete chapter in order, with nothing placeholder`, async ({ page }) => {
       await page.goto(`/journey/${slug}`);
@@ -54,7 +73,7 @@ test.describe("the 24 chapters", () => {
         [...document.querySelectorAll("[data-chapter] section[id^='chapter-']")].map((el) => el.id.replace("chapter-", "")),
       );
       const expected = ["intro", "arrival"];
-      if (slug === "south-korea") expected.push("notes");
+      if (NOTES.includes(slug)) expected.push("notes");
       // Order matches the owner's page sequence (Pages 5–13). A country with
       // no data for a page simply has no section for it — nothing invented.
       for (const id of OPTIONAL_IDS) if ((optional[slug] ?? []).includes(id)) expected.push(id);
@@ -72,11 +91,26 @@ test.describe("the 24 chapters", () => {
     await page.goto("/journey/cambodia");
     await expect(page.locator("#chapter-intro img")).toHaveCount(1);
 
-    // Singapore has no photograph on disk yet: the image 404s and the
-    // client-side fallback swaps to the country's own terrain outline.
+    // Singapore has no photograph on disk yet, so the build draws the country's
+    // own terrain outline and never requests an image.
     await page.goto("/journey/singapore");
     await expect(page.locator("#chapter-intro svg")).toBeVisible({ timeout: 8000 });
     await expect(page.locator("#chapter-intro img")).toHaveCount(0);
+  });
+
+  test("the opening picture has a real size on a phone, on chapters and on About", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const [path, frame] of [
+      ["/journey/india", "#chapter-intro [class*=media]"],
+      ["/journey/romania", "#chapter-intro [class*=media]"],
+      ["/journey/singapore", "#chapter-intro [class*=media]"],
+      ["/about", "[class*=portraitWrap]"],
+    ]) {
+      await page.goto(path);
+      const box = await page.locator(frame).first().boundingBox();
+      expect(box?.width, path).toBeGreaterThan(300);
+      expect(box?.height, path).toBeGreaterThan(180);
+    }
   });
 
   test("the road into Indonesia is the sourced sea crossing; the road into Vietnam is not", async ({ page }) => {
@@ -92,7 +126,7 @@ test.describe("the 24 chapters", () => {
     await expect(page.locator("#chapter-arrival").getByText("Where the road begins")).toBeVisible();
     await page.goto("/journey/slovakia");
     await expect(page.getByRole("heading", { name: /Slovakia, behind us/ })).toBeVisible();
-    await page.goto("/journey/czech-republic");
+    await page.goto("/journey/united-arab-emirates");
     await expect(page.getByRole("heading", { name: /The road isn.t finished/ })).toBeVisible();
     const dash = await page.locator("#chapter-departure svg path").last().getAttribute("stroke-dasharray");
     expect(dash).toBeTruthy();
@@ -134,8 +168,8 @@ test.describe("the chapter gateway (Page 4)", () => {
   test("is a plain white map with a marker link for every chapter, and the route already ridden", async ({ page }) => {
     await page.goto("/journey");
     const gateway = page.locator("#chapter-gateway");
-    await expect(gateway.locator("a[data-dot]")).toHaveCount(24);
-    await expect(gateway.getByText("48,000")).toBeVisible();
+    await expect(gateway.locator("a[data-dot]")).toHaveCount(34);
+    await expect(gateway.getByText("55,000")).toBeVisible();
     const bg = await gateway.evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(bg).toBe("rgb(255, 255, 255)");
   });

@@ -1,5 +1,5 @@
 .section {
-  padding: 96px var(--page-gutter);
+  padding: clamp(64px, 10vh, 120px) var(--page-gutter);
   background: var(--paper);
   display: flex;
   flex-direction: column;
@@ -7,7 +7,7 @@
 }
 
 .headline {
-  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-size: var(--text-h2);
 }
 
 .list {
@@ -24,7 +24,8 @@
 
 .question {
   cursor: pointer;
-  font-family: var(--font-display);
+  font-weight: 650;
+  font-stretch: 115%;
   font-size: 1.1rem;
   list-style: none;
 }

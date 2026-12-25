@@ -98,6 +98,36 @@ export const atmospheres: Record<string, Atmosphere> = {
   "czech-republic": {
     theme: { tint: "#EAF2EE", accent: "#1F6B4A", ink: "#0B2A1C", glow: "#8FD9B6" },
   },
+  romania: {
+    theme: { tint: "#F8ECEE", accent: "#A02545", ink: "#33101A", glow: "#E8C04A" },
+  },
+  serbia: {
+    theme: { tint: "#EAEDF7", accent: "#3A4A8C", ink: "#121A3A", glow: "#D9534A" },
+  },
+  bulgaria: {
+    theme: { tint: "#E8F4EE", accent: "#17704F", ink: "#0A2A1E", glow: "#E27D60" },
+  },
+  greece: {
+    theme: { tint: "#E4F0FB", accent: "#1358A8", ink: "#06254A", glow: "#8CC5F2" },
+  },
+  turkey: {
+    theme: { tint: "#FBE9E9", accent: "#B01E2E", ink: "#3A0A10", glow: "#F2B36B" },
+  },
+  kuwait: {
+    theme: { tint: "#F6EFE0", accent: "#80560F", ink: "#2E1F05", glow: "#E0B050" },
+  },
+  "saudi-arabia": {
+    theme: { tint: "#EAF3E6", accent: "#2C6B2A", ink: "#10280F", glow: "#C9B36A" },
+  },
+  bahrain: {
+    theme: { tint: "#FAE8EA", accent: "#9B2335", ink: "#360C13", glow: "#E8A0A8" },
+  },
+  qatar: {
+    theme: { tint: "#F5E8EE", accent: "#7D1F48", ink: "#2E0A1A", glow: "#D9A0B8" },
+  },
+  "united-arab-emirates": {
+    theme: { tint: "#FAEDE2", accent: "#96480F", ink: "#331805", glow: "#F0A868" },
+  },
 };
 
 export function getAtmosphere(slug: string): Atmosphere {

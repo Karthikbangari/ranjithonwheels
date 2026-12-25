@@ -7,7 +7,7 @@
 }
 
 .headline {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-size: var(--text-display-l);
   max-width: 20ch;
 }
 
@@ -28,7 +28,7 @@
 .searchInput {
   flex: 1 1 260px;
   padding: 12px 18px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--line);
   background: var(--white);
   color: var(--ink);
@@ -48,7 +48,7 @@
 .chapterButton {
   padding: 8px 16px;
   min-height: 40px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--line);
   background: var(--white);
   color: var(--ink-soft);
@@ -66,8 +66,8 @@
   padding: 0 var(--page-gutter) 96px;
   background: var(--paper);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 36px 24px;
 }
 
 .card {
@@ -77,8 +77,9 @@
 }
 
 .cardMedia {
+  clip-path: var(--cut);
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-media);
   overflow: hidden;
 }
@@ -93,14 +94,13 @@
 }
 
 .cardOrder {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--ink-soft);
 }
 
 .cardName {
-  font-family: var(--font-display);
+  font-weight: 650;
+  font-stretch: 115%;
   font-size: 1.3rem;
   transition: color 0.2s ease;
 }

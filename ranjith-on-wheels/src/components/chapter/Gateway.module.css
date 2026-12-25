@@ -39,8 +39,10 @@
 }
 
 .figures dd {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  font-weight: 680;
+  font-stretch: 118%;
+  letter-spacing: -0.035em;
 }
 
 .figures small {
@@ -98,7 +100,28 @@
 .label {
   font-family: var(--font-body);
   font-size: 13px;
-  fill: var(--ink-soft);
+  font-weight: 600;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--white);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* Europe and the Gulf are too close together to label at rest: the name shows
+   on hover and keyboard focus, and the full list sits below the map. */
+.crowded .label {
+  visibility: hidden;
+}
+
+.crowded:hover .label,
+.crowded:focus-visible .label {
+  visibility: visible;
+}
+
+.marker:hover .core,
+.marker:focus-visible .core {
+  r: 8px;
 }
 
 .marker:hover .label,
@@ -111,6 +134,5 @@
   padding: 0 var(--page-gutter);
   font-family: var(--font-data);
   font-size: var(--text-data);
-  letter-spacing: 0.08em;
   color: var(--ink-soft);
 }

@@ -17,21 +17,21 @@
 .headline {
   margin-top: 12px;
   font-size: var(--text-display-l);
-  max-width: 16ch;
+  max-width: 15ch;
 }
 
 .modeSwitch {
   display: inline-flex;
   padding: 4px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--white);
 }
 
 .modeButton {
   padding: 9px 18px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--ink-soft);
   font-size: 0.85rem;
@@ -47,13 +47,13 @@
 /* A fixed aspect ratio, always the whole flat world. The frame is the ocean
    colour, so the map's letterbox never shows as a stripe of page colour. */
 .frame {
+  clip-path: var(--cut);
   position: relative;
   width: 100%;
   aspect-ratio: 1672 / 941;
   border-radius: var(--radius-media);
   overflow: hidden;
   background: var(--sky);
-  border: 1px solid var(--line);
 }
 
 .svg {
@@ -125,22 +125,17 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  padding: 24px;
-  margin-top: 4px;
-  background: var(--paper-deep);
-  border-radius: var(--radius-media);
+  padding: 0;
 }
 
 .panelOrder {
   font-family: var(--font-data);
   font-size: var(--text-data);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 .panelName {
-  font-size: 1.6rem;
+  font-size: var(--text-h2);
 }
 
 .panelSummary {
@@ -159,7 +154,7 @@
 .stepButton {
   padding: 10px 18px;
   min-height: 44px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--line);
   background: var(--white);
   color: var(--ink);
@@ -185,8 +180,6 @@
   cursor: pointer;
   font-family: var(--font-data);
   font-size: var(--text-data);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-soft);
   list-style: none;
 }
@@ -226,10 +219,3 @@
   font-weight: 700;
 }
 
-.fullChapterLink {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--support);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}

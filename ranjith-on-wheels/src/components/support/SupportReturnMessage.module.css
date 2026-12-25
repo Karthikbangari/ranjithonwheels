@@ -4,7 +4,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 20px;
-  padding: 96px var(--page-gutter);
+  padding: clamp(64px, 10vh, 120px) var(--page-gutter);
   background: var(--paper);
 }
 

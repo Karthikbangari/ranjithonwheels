@@ -1,61 +1,52 @@
-import { journeyCountries, type JourneyCountry } from "@/content/journey";
-import { getStory, type Story } from "@/content/stories";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import Image from "next/image";
+import Link from "next/link";
+import { storiesWithCountry } from "@/content/stories";
+import { fallbackPhotoFor } from "@/content/fallbackPhotos";
+import { resolveMedia } from "@/lib/media";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { ChapterSection } from "./ChapterSection";
-import { ChapterProgressRail } from "./ChapterProgressRail";
-import { Reveal } from "./Reveal";
+import { Rail } from "@/components/ui/Rail";
 import styles from "./ChapterJourney.module.css";
 
-// One immersive section per documented country, in place of the old card
-// grid — the same ten-country selection /stories uses (a full summary and a
-// page-verified manuscript citation). The other fourteen countries are real
-// too; they just don't have a full story yet, so they stay reachable from
-// /journey rather than being forced into this format with nothing to fill it.
-type DocumentedChapter = { country: JourneyCountry; story: Story };
-
-const documented: DocumentedChapter[] = journeyCountries
-  .filter((country) => country.summary && country.source?.pages)
-  .map((country) => ({ country, story: getStory(country.slug) }))
-  .filter((entry): entry is DocumentedChapter => entry.story !== null);
-
+// The ten countries written up in full from the book manuscript. Every word is
+// already in stories.ts; nothing is written fresh here.
 export function ChapterJourney() {
-  const total = documented.length;
-  const railItems = documented.map(({ country }) => ({
-    slug: country.slug,
-    name: country.name,
-    order: country.order,
-  }));
-
   return (
-    <section className={styles.section} id="chapters">
-      <Reveal className={styles.intro}>
-        <Eyebrow>The journey so far</Eyebrow>
-        <h2 className={styles.headline}>Ten countries, told in full.</h2>
-        <p className={styles.lede}>
-          Every country reached so far has its own chapter — these ten are the ones checked in full
-          against the manuscript. Scroll through them here, or open any of the site&apos;s 24 chapters
-          directly.
-        </p>
-      </Reveal>
-
-      {documented.map(({ country, story }, index) => (
-        <ChapterSection
-          key={country.slug}
-          country={country}
-          story={story}
-          index={index}
-          total={total}
-          previous={index > 0 ? documented[index - 1].country : null}
-          next={index < total - 1 ? documented[index + 1].country : null}
-        />
-      ))}
-
+    <section className={`${styles.section} fade`} id="chapters" aria-labelledby="chapters-heading">
+      <Rail
+        label="Stories from the book"
+        heading={
+          <h2 className={styles.headline} id="chapters-heading">
+            Ten countries, told in full.
+          </h2>
+        }
+      >
+        {storiesWithCountry.map(({ story, country }) => {
+          const photo = resolveMedia(country).hero ?? fallbackPhotoFor(country.order);
+          const signature = story.moments.find((moment) => moment.beat === "signature") ?? story.moments[0];
+          return (
+            <li key={story.slug} className={styles.slide}>
+              <Link href={`/journey/${story.slug}`} className={styles.link}>
+                <div className={styles.media}>
+                  <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 899px) 86vw, 560px" className={styles.image} />
+                </div>
+                <div className={styles.copy}>
+                  <p className={styles.country}>
+                    <span>{country.order}</span> {country.name}
+                  </p>
+                  <h3 className={styles.title}>{story.headline}</h3>
+                  <p className={styles.text}>{signature.text}</p>
+                  <span className={styles.open}>Open the chapter →</span>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </Rail>
       <div className={styles.closing}>
-        <ButtonLink href="/journey">See every country&apos;s chapter</ButtonLink>
+        <ButtonLink href="/journey" variant="secondary">
+          See every country
+        </ButtonLink>
       </div>
-
-      <ChapterProgressRail items={railItems} />
     </section>
   );
 }

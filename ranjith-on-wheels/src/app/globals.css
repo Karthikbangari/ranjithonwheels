@@ -1,60 +1,55 @@
 /*
- * CLEAN & LIGHT (CLAUDE.md §0 decision #23). Plain white pages, plain black
- * type, soft grey bands, one blue accent, and red only where it means "ridden"
- * on a map. No dark screens, no texture, no scripted animation. The token
- * names are the ones every component already uses, so this file is the whole
- * palette.
+ * BRIGHT FUTURE (CLAUDE.md §0 decision #28). White and cool silver, near-black
+ * type set wide, electric blue for everything you can press, red only for road
+ * already ridden. No texture, no haze, no dark pages.
  */
 :root {
   /* surfaces */
   --paper: #ffffff;
-  --ivory: #ffffff;
-  --paper-deep: #f6f5f2; /* the soft grey band between white sections */
+  --paper-deep: #eef1f7; /* cool silver band between white sections */
   --white: #ffffff;
-  --navy: #111418; /* kept as a token; nothing is dark any more */
 
   /* type */
-  --ink: #111418;
-  --ink-soft: #5b626b;
+  --ink: #0a0d16;
+  --ink-soft: #4b5468;
   --ink-inverse: #ffffff;
 
-  /* maps: quiet greys, so the route is the only colour on them */
-  --sky: #eef2f7;
-  --sea: #e9eef5;
-  --land: #d3dbe6;
+  /* maps: the world is blue, the journey is red */
+  --sky: #f3f6ff;
+  --land: #bccaf6;
 
   /* accents: blue is every button and link; red is only ever "ridden" */
-  --route: #d92d20;
-  --route-dark: #b42318;
-  --route-glow: #f5a524;
-  --support: #0b4ea2;
-  --blue-lit: #0b4ea2;
+  --route: #dc230f;
+  --route-glow: #ffb703;
+  --support: #1735f5;
+  --support-dark: #0d22b8;
 
   /* structure */
-  --line: rgba(17, 20, 24, 0.1);
-  --line-inverse: rgba(255, 255, 255, 0.22);
-  --glass: #ffffff;
-  --glass-stroke: rgba(17, 20, 24, 0.08);
-  --shadow-soft: 0 1px 2px rgba(17, 20, 24, 0.04), 0 12px 32px rgba(17, 20, 24, 0.06);
+  --line: rgba(10, 13, 22, 0.14);
+  --shadow-soft: 0 24px 60px rgba(10, 13, 22, 0.16);
+  /* The one signature shape: photographs and maps lose their top-right corner. */
+  --cut: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
 
   --header-height: 72px;
-  --page-gutter: clamp(20px, 5vw, 88px);
+  --page-gutter: clamp(20px, 4.5vw, 80px);
   --gutter: var(--page-gutter);
-  --radius-media: 16px;
-  --radius-control: 12px;
+  --radius-media: 0;
+  --radius-control: 2px;
 
-  --font-display: var(--font-fraunces), "Fraunces", serif;
-  --font-body: var(--font-manrope), "Manrope", sans-serif;
-  --font-data: var(--font-geist-mono), "Geist Mono", monospace;
+  /* One family at three widths: wide for headlines, normal for reading. */
+  --font-archivo-stack: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-display: var(--font-archivo-stack);
+  --font-body: var(--font-archivo-stack);
+  --font-data: var(--font-archivo-stack);
 
-  --text-display-xl: clamp(44px, 7vw, 104px);
-  --text-display-l: clamp(32px, 4.4vw, 60px);
-  --text-h2: clamp(26px, 3.2vw, 42px);
+  --text-display-xl: clamp(36px, 5.7vw, 104px);
+  --text-display-l: clamp(32px, 4.6vw, 80px);
+  --text-h2: clamp(26px, 3.2vw, 46px);
   --text-h3: 21px;
-  --text-lede: clamp(17px, 1.7vw, 20px);
+  --text-lede: clamp(17px, 1.35vw, 21px);
   --text-body: 17px;
   --text-caption: 14px;
-  --text-data: 11.5px;
+  --text-data: 0.875rem;
 }
 
 html {
@@ -81,6 +76,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-body);
+  font-size: var(--text-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -101,15 +97,25 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.08;
+  font-weight: 680;
+  font-stretch: 118%;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
   color: var(--ink);
 }
 
 em {
-  font-style: italic;
+  font-style: normal;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--support);
+  color: var(--white);
 }
 
 .sr-only {
@@ -133,7 +139,7 @@ em {
   color: var(--ink-inverse);
   padding: 12px 20px;
   border: none;
-  border-radius: 4px;
+  border-radius: 2px;
   font-family: var(--font-body);
   font-size: 1rem;
   cursor: pointer;
@@ -161,10 +167,9 @@ em {
 }
 
 /*
- * The only motion on the site: a section eases in as it scrolls into view.
- * Pure CSS (scroll-driven), so there is no script to run, and a browser
- * without support — or a visitor who asks for reduced motion — simply sees
- * the finished page.
+ * The shared entrance: a section eases in as it scrolls into view. Pure CSS, so
+ * a browser without scroll timelines, or a visitor who asks for reduced motion,
+ * simply sees the finished page.
  */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -179,7 +184,7 @@ em {
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(40px);
   }
   to {
     opacity: 1;

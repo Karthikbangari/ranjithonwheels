@@ -31,7 +31,7 @@ export function ChapterArrival({ chapter }: { chapter: Chapter }) {
   return (
     <section className={`${styles.arrival} fade`} id="chapter-arrival">
       <div className={styles.head}>
-        <Eyebrow>{previous ? `Crossing ${country.order - 1} → ${country.order}` : "Where the road begins"}</Eyebrow>
+        <Eyebrow>{previous ? `${previous.name} to ${country.name}` : "Where the road begins"}</Eyebrow>
         <h2 className={styles.h2}>
           {arrival?.label ?? (previous ? `The road into ${country.name}` : `The road out of ${country.name}`)}
         </h2>

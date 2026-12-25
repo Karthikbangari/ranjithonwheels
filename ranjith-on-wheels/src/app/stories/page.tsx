@@ -22,9 +22,8 @@ export default function StoriesPage() {
       <section className={styles.hero}>
         <h1 className={styles.headline}>Ten stories, fully told.</h1>
         <p className={styles.lede}>
-          Of the {site.countryCount} countries on the map, these are the {topStories.length} whose stories are
-          complete and checked directly against the manuscript. The rest are still being written — see the
-          full journey for every country reached so far.
+          The {topStories.length} countries written up in full from the pages of his book. For everywhere else he has
+          ridden, open the full journey.
         </p>
       </section>
       <section className={styles.grid}>

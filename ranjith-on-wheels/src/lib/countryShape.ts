@@ -3,9 +3,9 @@ import type { Feature, FeatureCollection } from "geojson";
 
 // ISO 3166-1 numeric codes, matched against the `id` field topojson-client
 // carries onto each converted GeoJSON feature in countries-110m.json.
-// Singapore has no entry: Natural Earth's 110m admin-0 dataset (the one
-// bundled via world-atlas) drops it for being too small to resolve at that
-// zoom level. findCountryFeature returns undefined for it, and callers fall
+// Singapore and Bahrain have no entry: Natural Earth's 110m admin-0 dataset (the one
+// bundled via world-atlas) drops them for being too small to resolve at that
+// zoom level. findCountryFeature returns undefined for them, and callers fall
 // back to centring on the country's own display anchor instead of an outline.
 const ISO_NUMERIC_BY_SLUG: Record<string, string> = {
   india: "356",
@@ -31,7 +31,24 @@ const ISO_NUMERIC_BY_SLUG: Record<string, string> = {
   hungary: "348",
   slovakia: "703",
   "czech-republic": "203",
+  romania: "642",
+  serbia: "688",
+  bulgaria: "100",
+  greece: "300",
+  turkey: "792",
+  kuwait: "414",
+  "saudi-arabia": "682",
+  qatar: "634",
+  "united-arab-emirates": "784",
 };
+
+// The dataset draws French Guiana as part of France. He rode in Europe only, so
+// it must not turn red on the other side of the Atlantic.
+function europeanFrance(france: Feature): Feature {
+  if (france.geometry.type !== "MultiPolygon") return france;
+  const coordinates = france.geometry.coordinates.filter((polygon) => polygon[0][0][0] > -20);
+  return { ...france, geometry: { type: "MultiPolygon", coordinates } };
+}
 
 export function findCountryFeature(
   world: FeatureCollection,
@@ -39,7 +56,8 @@ export function findCountryFeature(
 ): Feature | undefined {
   const id = ISO_NUMERIC_BY_SLUG[slug];
   if (!id) return undefined;
-  return world.features.find((candidate) => candidate.id === id);
+  const match = world.features.find((candidate) => candidate.id === id);
+  return slug === "france" && match ? europeanFrance(match) : match;
 }
 
 // Fits the target country's own outline tightly into the frame when we have

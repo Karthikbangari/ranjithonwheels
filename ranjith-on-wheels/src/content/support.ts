@@ -72,31 +72,6 @@ export function isSupportConfigured(): boolean {
   );
 }
 
-// Illustrative only — not tied to a real amount until the owner supplies and
-// maintains verified figures. Rendered as inactive "coming soon" cards.
-export const suggestedSupportLabels = [
-  {
-    id: "meal",
-    label: "A meal on the road",
-    description: "Food and water for a day of riding.",
-  },
-  {
-    id: "night",
-    label: "A safe night's rest",
-    description: "A roof and a lock for the bicycle when camping isn't possible.",
-  },
-  {
-    id: "repair",
-    label: "An essential bicycle repair",
-    description: "Parts, tools or a shop visit to keep the wheels turning.",
-  },
-  {
-    id: "chapter",
-    label: "Help carry the next chapter",
-    description: "Visas, permits and the transport a border crossing requires.",
-  },
-];
-
 export const supportUseCategories = [
   "Food and water",
   "Safe accommodation when camping is not possible",
@@ -114,31 +89,32 @@ export const supportFaq: SupportFaqItem[] = [
   {
     question: "Is this a charitable donation?",
     answer:
-      "Not currently. This is direct support for an independent traveller, not a registered charity, unless the owner confirms otherwise with documented legal status.",
+      "Not currently. This is direct support for an independent traveller, not a registered charity.",
   },
   {
     question: "Which currencies are accepted?",
     answer:
-      "The UPI option accepts Indian Rupees (INR) directly through any UPI app. Other currencies are pending an approved international payment provider.",
+      "The UPI option accepts Indian Rupees (INR) directly through any UPI app. Other currencies are not available yet.",
   },
   {
     question: "Can I support monthly?",
     answer:
-      "Not yet. UPI here is one-time only. Recurring support will only be enabled if an approved payment provider and recipient account support it.",
+      "Not yet. UPI here is one-time only.",
   },
   {
     question: "How is support used?",
     answer:
-      "Support goes toward the categories listed above. Exact amounts or percentages will only be published once verified records are supplied.",
+      "Support goes toward the things listed above. Exact amounts will only be published from real records.",
   },
   {
     question: "Who processes the payment?",
     answer:
-      "For UPI, India's National Payments Corporation network and your own UPI app process the transfer directly — this site never sees or stores payment details. Other payment methods are pending an approved provider.",
+      "For UPI, India's National Payments Corporation network and your own UPI app process the transfer directly — this site never sees or stores payment details.",
   },
   {
     question: "How do I request payment help or a refund?",
-    // OWNER: no confirmed support/refund contact yet.
-    answer: "A confirmed support and refund contact will be published here once one is set up.",
+    // His published business address (site.ts). OWNER: confirm it is also the
+    // right contact for payment questions.
+    answer: "Write to ranjithonwheels@gmail.com with your UPI reference number.",
   },
 ];

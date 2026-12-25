@@ -31,7 +31,8 @@
   padding: 16px 18px;
   background: rgba(17, 20, 24, 0.82);
   color: var(--white);
-  font-family: var(--font-display);
+  font-weight: 650;
+  font-stretch: 115%;
   font-size: 1.05rem;
   line-height: 1.2;
 }

@@ -1,5 +1,5 @@
 .section {
-  padding: 96px var(--page-gutter);
+  padding: clamp(64px, 10vh, 120px) var(--page-gutter);
   background: var(--white);
   display: flex;
   flex-direction: column;
@@ -7,7 +7,7 @@
 }
 
 .headline {
-  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-size: var(--text-h2);
   max-width: 20ch;
 }
 

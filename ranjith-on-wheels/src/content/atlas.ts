@@ -15,7 +15,8 @@ export const atlasChapters: AtlasChapter[] = [
   },
   { id: "east-asia", label: "East Asia", meaning: "Connection beyond language" },
   { id: "australia", label: "Australia", meaning: "Two rejections, one destination" },
-  { id: "europe", label: "Europe", meaning: "The road reaches country twenty-three" },
+  { id: "europe", label: "Europe", meaning: "Border by border, France to Greece" },
+  { id: "gulf", label: "Turkey and the Gulf", meaning: "Desert roads and open doors" },
 ];
 
 export const kindnessCountrySlugs = [
@@ -24,6 +25,10 @@ export const kindnessCountrySlugs = [
   "malaysia",
   "south-korea",
   "australia",
+  "serbia",
+  "turkey",
+  "kuwait",
+  "united-arab-emirates",
 ];
 
 export const challengeCountrySlugs = [
@@ -32,4 +37,8 @@ export const challengeCountrySlugs = [
   "indonesia",
   "mongolia",
   "australia",
+  "slovakia",
+  "greece",
+  "bahrain",
+  "qatar",
 ];

@@ -1,11 +1,22 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("support page", () => {
-  test("shows a disabled coming-soon state, not a live checkout", async ({ page }) => {
+  test("offers the one payment method that works, with no dead buttons or internal labels", async ({ page }) => {
     await page.goto("/support");
-    await expect(page.getByText(/coming soon/i).first()).toBeVisible();
-    const disabledButtons = page.getByRole("button", { name: "Coming soon" });
-    await expect(disabledButtons.first()).toBeDisabled();
+    await expect(page.getByText("7020346416@ybl")).toBeVisible();
+    await expect(page.getByAltText(/UPI QR code/)).toBeVisible();
+    await expect(page.locator("main button:disabled")).toHaveCount(0);
+    expect(await page.locator("main").innerText()).not.toMatch(/coming soon|REPLACE_ME|the owner/i);
+  });
+
+  test("the original QR photograph is never transformed, filtered, clipped or rounded", async ({ page }) => {
+    await page.goto("/support");
+    const qr = page.getByAltText(/UPI QR code/);
+    const style = await qr.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return [s.transform, s.filter, s.borderRadius, s.clipPath, s.opacity];
+    });
+    expect(style).toEqual(["none", "none", "0px", "none", "1"]);
   });
 
   test("never claims a payment succeeded", async ({ page }) => {

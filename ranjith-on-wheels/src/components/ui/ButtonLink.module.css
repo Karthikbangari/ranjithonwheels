@@ -2,39 +2,41 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 13px 26px;
-  min-height: 46px;
-  border-radius: 999px;
-  font-size: 0.95rem;
+  padding: 0 26px;
+  min-height: 54px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  line-height: 1.2;
+  text-align: center;
+  /* The fill slides in from the left, the way the ride moves. */
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition:
+    background-size 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-/* Blue is every main button. */
+.button:hover {
+  background-size: 100% 100%;
+}
+
 .primary,
 .route {
-  background: var(--support);
+  background-color: var(--support);
+  background-image: linear-gradient(var(--ink), var(--ink));
   color: var(--white);
-  border: 1px solid var(--support);
-}
-
-.primary:hover,
-.route:hover,
-.primary:focus-visible,
-.route:focus-visible {
-  background: #093f83;
-  border-color: #093f83;
 }
 
 .secondary {
-  background: var(--white);
+  background-color: var(--white);
+  background-image: linear-gradient(var(--ink), var(--ink));
   color: var(--ink);
-  border: 1px solid var(--line);
+  border-color: var(--ink);
 }
 
-.secondary:hover,
-.secondary:focus-visible {
-  border-color: var(--ink);
+.secondary:hover {
+  color: var(--white);
 }

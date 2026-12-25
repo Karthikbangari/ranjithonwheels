@@ -44,7 +44,7 @@ export function StoryCard({ country, headline }: { country: JourneyCountry; head
       <p className={styles.caption}>{photo.alt}</p>
       <div className={styles.copy}>
         <span className={styles.label}>
-          Country {country.order} — {country.name}
+          {country.order} {country.name}
         </span>
         <h3 className={styles.headline}>{headline ?? country.summary ?? country.name}</h3>
         {headline && country.summary ? <p className={styles.summary}>{country.summary}</p> : null}

@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("journey archive and country pages", () => {
-  test("archive lists all 24 countries and search narrows results", async ({ page }) => {
+  test("archive lists every country and search narrows results", async ({ page }) => {
     await page.goto("/journey");
-    // The archive's own cards — the gateway map above it has 24 marker links of its own.
+    // The archive's own cards — the gateway map above it has its own marker links of its own.
     const archiveLinks = page.locator('a[href^="/journey/"]:not([data-dot])');
-    await expect(archiveLinks).toHaveCount(24);
+    await expect(archiveLinks).toHaveCount(34);
 
     await page.getByRole("searchbox").fill("korea");
     await expect(archiveLinks).toHaveCount(1);
@@ -31,13 +31,13 @@ test.describe("journey archive and country pages", () => {
     await expect(page.getByRole("link", { name: "All chapters" })).toBeVisible();
     await expect(page.getByRole("link", { name: /^← / })).toHaveCount(0);
 
-    // Slovakia now leads on to Czech Republic, the latest country.
+    // Slovakia leads on to Czech Republic.
     await page.goto("/journey/slovakia");
     await expect(page.getByRole("link", { name: /Enter Czech Republic/ })).toBeVisible();
 
-    // Czech Republic is the last chapter reached so far — its "Next" leads to
+    // The UAE is the last chapter reached so far — its "Next" leads to
     // Support (QR + UPI shown directly there) rather than straight to Follow.
-    await page.goto("/journey/czech-republic");
+    await page.goto("/journey/united-arab-emirates");
     const nextLink = page.locator("#chapter-transition").getByRole("link", { name: /Support the next kilometre/ });
     await expect(nextLink).toHaveAttribute("href", "/support");
     await expect(page.getByRole("link", { name: /Enter / })).toHaveCount(0);
@@ -47,9 +47,9 @@ test.describe("journey archive and country pages", () => {
     await expect(page).toHaveURL(/\/support$/);
     const finalCta = page.locator("#support-final-cta");
     await expect(finalCta.getByRole("link", { name: "Follow the journey" })).toHaveAttribute("href", "/#finale");
-    await expect(finalCta.getByRole("link", { name: /Back to Czech Republic/ })).toHaveAttribute(
+    await expect(finalCta.getByRole("link", { name: /Back to United Arab Emirates/ })).toHaveAttribute(
       "href",
-      "/journey/czech-republic",
+      "/journey/united-arab-emirates",
     );
   });
 

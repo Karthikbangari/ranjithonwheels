@@ -7,7 +7,9 @@ import { atlasChapters } from "@/content/atlas";
 import { CountryCoverImage } from "./CountryCoverImage";
 import styles from "./JourneyArchive.module.css";
 
-export function JourneyArchive() {
+// `photographed` lists the countries whose photograph is on disk; the page works
+// it out at build time, because this component runs in the browser.
+export function JourneyArchive({ photographed }: { photographed: string[] }) {
   const [query, setQuery] = useState("");
   const [chapter, setChapter] = useState<JourneyChapter | "all">("all");
 
@@ -63,6 +65,7 @@ export function JourneyArchive() {
               <div className={styles.cardMedia}>
                 <CountryCoverImage
                   slug={country.slug}
+                  hasPhoto={photographed.includes(country.slug)}
                   anchor={country.displayAnchor}
                   src={country.coverImage}
                   alt={country.coverAlt}

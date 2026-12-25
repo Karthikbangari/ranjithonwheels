@@ -25,9 +25,8 @@ export default function AboutPage() {
           </h1>
           <p className={styles.body}>
             Loss changed the direction of his life. A bicycle gave that direction a road. The
-            road became a promise to keep moving — {site.distanceKm.toLocaleString()}
-            + kilometres across {site.countryCount} countries so far, carried by the message:{" "}
-            {site.message}.
+            road became a promise to keep moving: {site.distanceKm.toLocaleString()}+ kilometres and{" "}
+            {site.countryCount} countries so far, carried by one message, {site.message}.
           </p>
         </div>
       </section>
@@ -41,8 +40,8 @@ export default function AboutPage() {
       <section className={styles.section}>
         <h2 className={styles.sectionLabel}>What comes next</h2>
         <p className={styles.body}>
-          The map currently ends in Slovakia — country twenty-three. The next country is still
-          being written, and the journey continues for as long as the road allows it to.
+          He is in {site.latestCity ?? site.latestCountry} now, {site.countryCount} countries in. {site.nextCountry} is
+          next, and {site.destination.name} is where this road is heading.
         </p>
       </section>
     </>

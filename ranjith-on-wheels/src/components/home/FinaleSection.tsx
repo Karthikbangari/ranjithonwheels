@@ -1,22 +1,18 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 import { socialLinks } from "@/content/socials";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import styles from "./FinaleSection.module.css";
 
-// Where the ride stands today. A white section: the sentence, one photograph,
-// and — only once the owner has supplied real profiles — the follow links.
+// The last screen, and the one solid field of colour on the site: where the
+// ride goes next, and how to go with it.
 export function FinaleSection() {
   return (
-    <section className={`${styles.section} fade`} id="finale">
+    <section className={styles.section} id="finale">
       <div className={styles.copy}>
-        <Eyebrow>
-          {site.latestCountry} — country {site.countryCount} — not the finish
-        </Eyebrow>
         <h2 className={styles.headline}>
-          The map ends here. <em>The journey doesn&apos;t.</em>
+          Next, {site.nextCountry}. Then the long road to {site.destination.name}.
         </h2>
-        <p className={styles.next}>The next country is still being written.</p>
+        <p className={styles.next}>{site.countryCount} countries so far. Ride along for the next one.</p>
         {socialLinks.length > 0 ? (
           <div className={styles.socials}>
             {socialLinks.map((social) => (

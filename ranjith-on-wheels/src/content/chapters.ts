@@ -61,7 +61,9 @@ export function buildChapter(slug: string): Chapter | null {
   if (!country) return null;
 
   const story = publicStory(slug);
-  const next = journeyCountries.find((entry) => entry.order === country.order + 1) ?? null;
+  // Neighbours by position, not number: `order` skips from 24 to 27.
+  const position = journeyCountries.indexOf(country);
+  const next = journeyCountries[position + 1] ?? null;
   const summary = country.summary ?? null;
   const opening = story?.headline ?? (summary && summary.length <= OPENING_LINE_MAX ? summary : null);
   const notes = !story && summary && summary.length > OPENING_LINE_MAX ? summary : null;
@@ -72,7 +74,7 @@ export function buildChapter(slug: string): Chapter | null {
     story,
     bhagira: bhagiraFor(slug),
     atmosphere: getAtmosphere(slug),
-    previous: journeyCountries.find((entry) => entry.order === country.order - 1) ?? null,
+    previous: journeyCountries[position - 1] ?? null,
     next,
     opening,
     notes,

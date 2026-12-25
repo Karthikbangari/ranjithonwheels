@@ -3,7 +3,8 @@ export type JourneyChapter =
   | "southeast-asia"
   | "east-asia"
   | "australia"
-  | "europe";
+  | "europe"
+  | "gulf";
 
 // CLAUDE.md §8: credits belong in a collapsible drawer at the foot of the
 // page, never the headline. `pages` is only ever set when directly verified
@@ -62,6 +63,12 @@ export type JourneyCountry = {
   videoUrl?: string;
   source?: CountrySource;
   gallery: MediaImage[];
+  // The vlog that announced this country. When set, `coverImage` is that
+  // video's own artwork (16:9, lettering included), so it is always shown
+  // whole and linked, never cropped as if it were a plain photograph.
+  // `odometerKm` is the total he states in that video, and is unset when he
+  // doesn't state one.
+  vlog?: { number: number; id: string; published: string; odometerKm?: number };
 };
 
 const THE_INDIAN_CYCLIST = "The Indian Cyclist — A Journey for Generations";
@@ -360,8 +367,13 @@ export const journeyCountries: JourneyCountry[] = [
     displayAnchor: [14.9955, 46.1512],
     chapter: "europe",
     featured: false,
-    coverImage: "/media/journey/slovenia/cover.jpg",
-    coverAlt: "A cartographic view of Slovenia, standing in until a journey photograph is sourced",
+    coverImage: "/media/journey/slovenia/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith in rain gear at the Slovenian border, and a woman handing him a locket",
+    summary:
+      "Rain from Trieste onward, almost all day. Soaked through on the Slovenian roads, Ranjith was stopped by a stranger who pressed a small locket into his hand, and he carried it to that night's campsite.",
+    source: { label: "VLOG-50, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=PJcOnLO2fYM", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=PJcOnLO2fYM",
+    vlog: { number: 50, id: "PJcOnLO2fYM", published: "2026-08-23" },
     gallery: [],
   },
   {
@@ -372,8 +384,13 @@ export const journeyCountries: JourneyCountry[] = [
     displayAnchor: [15.2, 45.1],
     chapter: "europe",
     featured: false,
-    coverImage: "/media/journey/croatia/cover.jpg",
-    coverAlt: "A cartographic view of Croatia, standing in until a journey photograph is sourced",
+    coverImage: "/media/journey/croatia/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith with his loaded bicycle in front of St. Mark's Church in Zagreb",
+    summary:
+      "The ride from Slovenia ended in Zagreb, where he kept meeting Indians at work far from home. One Telugu host gave him a place to stay, and together they walked the capital: St. Mark's Church, the funicular and the Grič Tunnel.",
+    source: { label: "VLOG-54, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=iHAR0xGqkjg", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=iHAR0xGqkjg",
+    vlog: { number: 54, id: "iHAR0xGqkjg", published: "2026-08-28" },
     gallery: [],
   },
   {
@@ -384,8 +401,13 @@ export const journeyCountries: JourneyCountry[] = [
     displayAnchor: [19.5033, 47.1625],
     chapter: "europe",
     featured: false,
-    coverImage: "/media/journey/hungary/cover.jpg",
-    coverAlt: "A cartographic view of Hungary, standing in until a journey photograph is sourced",
+    coverImage: "/media/journey/hungary/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith with a group of older locals inside a Hungarian cafe",
+    summary:
+      "A coffee stop just past the border turned into a long, laughing conversation with a group of older locals. The day still ran to 87 kilometres, through forest and countryside, and finished in a tent beside Lake Balaton.",
+    source: { label: "VLOG-58, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=HMczaytwvhU", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=HMczaytwvhU",
+    vlog: { number: 58, id: "HMczaytwvhU", published: "2026-09-02" },
     gallery: [],
   },
   {
@@ -396,8 +418,13 @@ export const journeyCountries: JourneyCountry[] = [
     displayAnchor: [19.699, 48.669],
     chapter: "europe",
     featured: false,
-    coverImage: "/media/journey/slovakia/cover.jpg",
-    coverAlt: "A cartographic view of Slovakia, standing in until a journey photograph is sourced",
+    coverImage: "/media/journey/slovakia/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith in heavy rain gear, eating at the roadside outside Bratislava",
+    summary:
+      "Ninety kilometres in cold, steady rain, with little food and less energy, before the lights of Bratislava.",
+    source: { label: "VLOG-68, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=u7Xnx6reomc", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=u7Xnx6reomc",
+    vlog: { number: 68, id: "u7Xnx6reomc", published: "2026-09-14" },
     gallery: [],
   },
   {
@@ -408,12 +435,187 @@ export const journeyCountries: JourneyCountry[] = [
     displayAnchor: [15.473, 49.8175],
     chapter: "europe",
     featured: false,
-    coverImage: "/media/journey/czech-republic/cover.jpg",
-    coverAlt: "A cartographic view of the Czech Republic, standing in until a journey photograph is sourced",
-    // OWNER: confirmed only from a public vlog announcing country #24 — no
-    // manuscript content, no city, no arrival date. Owner confirmed on
-    // 2026-09-23 that 24 countries (Czech Republic being the 24th) is
-    // correct; everything else here is left unset rather than guessed.
+    coverImage: "/media/journey/czech-republic/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith sharing a table with two older cyclists in the Czech Republic",
+    summary:
+      "He broke a wild camp early and rode across the border. The day's best company was a 67-year-old cyclist who is still out riding, and the night was spent with a Telugu family who made the country feel closer to home.",
+    source: { label: "VLOG-74, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=_lSjWjONsPA", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=_lSjWjONsPA",
+    vlog: { number: 74, id: "_lSjWjONsPA", published: "2026-09-20" },
+    gallery: [],
+  },
+  // Countries 27–36 come from Ranjith's own vlogs (CLAUDE.md §0 decision #28).
+  // `order` is the number he gives each one in the video, so it jumps from 24
+  // to 27. OWNER: his count of 36 includes two countries this list does not
+  // have. His Hungary vlog implies one of them came before France. Which two?
+  {
+    order: 27,
+    slug: "romania",
+    name: "Romania",
+    iso3: "ROU",
+    displayAnchor: [24.9668, 45.9432],
+    chapter: "europe",
+    featured: false,
+    coverImage: "/media/journey/romania/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith holding a strawberry beside crates of berries in Romania",
+    summary:
+      "Long single-lane roads led past strawberry and raspberry farms, then into Timișoara. That evening, Indians living in the city sent him on with a cricket ball and a Romanian Cricket Club shirt.",
+    source: { label: "VLOG-84, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=ElSrhRMhj2I", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=ElSrhRMhj2I",
+    vlog: { number: 84, id: "ElSrhRMhj2I", published: "2026-10-02", odometerKm: 49500 },
+    gallery: [],
+  },
+  {
+    order: 28,
+    slug: "serbia",
+    name: "Serbia",
+    iso3: "SRB",
+    displayAnchor: [21.0059, 44.0165],
+    chapter: "europe",
+    featured: false,
+    coverImage: "/media/journey/serbia/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith at the Serbia border sign with a shepherd and flock behind him",
+    summary:
+      "The entry stamp took one minute. Beyond it was a shepherd with his flock and two dogs, and later a truck with two Punjabi men inside, who insisted he sleep at their home that night.",
+    source: { label: "VLOG-87, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=mFVgfaIRtdA", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=mFVgfaIRtdA",
+    vlog: { number: 87, id: "mFVgfaIRtdA", published: "2026-10-05", odometerKm: 49900 },
+    gallery: [],
+  },
+  {
+    order: 29,
+    slug: "bulgaria",
+    name: "Bulgaria",
+    iso3: "BGR",
+    displayAnchor: [25.4858, 42.7339],
+    chapter: "europe",
+    featured: false,
+    coverImage: "/media/journey/bulgaria/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith pointing to a snake on the road beside a Bulgaria sign",
+    summary:
+      "A sandwich from two strangers, several snakes on the tarmac and one hard climb came before the border. He had ridden around 100 kilometres when darkness fell and he put up the tent.",
+    source: { label: "VLOG-94, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=noPi_TESus0", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=noPi_TESus0",
+    vlog: { number: 94, id: "noPi_TESus0", published: "2026-10-12" },
+    gallery: [],
+  },
+  {
+    order: 30,
+    slug: "greece",
+    name: "Greece",
+    iso3: "GRC",
+    displayAnchor: [21.8243, 39.0742],
+    chapter: "europe",
+    featured: false,
+    coverImage: "/media/journey/greece/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith in a cycling helmet, with tents pitched in a Greek field behind him",
+    summary:
+      "Broken spokes, mud and tired legs, but now with two fellow riders for company. They reached Greece together and camped out of sight in a cotton field, cooking dinner between the tents.",
+    source: { label: "VLOG-109, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=Eoi2EqPXa2E", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=Eoi2EqPXa2E",
+    vlog: { number: 109, id: "Eoi2EqPXa2E", published: "2026-10-30", odometerKm: 52000 },
+    gallery: [],
+  },
+  {
+    order: 31,
+    slug: "turkey",
+    name: "Turkey",
+    iso3: "TUR",
+    displayAnchor: [35.2433, 38.9637],
+    chapter: "gulf",
+    featured: false,
+    coverImage: "/media/journey/turkey/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith in front of a mosque in Turkey, with friends cooking at a night camp",
+    summary:
+      "The first stop was a bicycle shop, where the owner repaired the bike for very little and reset the saddle so it finally fitted him. Then came soup at a wild camp, and a night spent listening to heavy rain on the tent.",
+    source: { label: "VLOG-111, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=Fw_8jJlq5v4", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=Fw_8jJlq5v4",
+    vlog: { number: 111, id: "Fw_8jJlq5v4", published: "2026-11-01" },
+    gallery: [],
+  },
+  {
+    order: 32,
+    slug: "kuwait",
+    name: "Kuwait",
+    iso3: "KWT",
+    displayAnchor: [47.4818, 29.3117],
+    chapter: "gulf",
+    featured: false,
+    coverImage: "/media/journey/kuwait/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith seated with arms open in front of the Kuwait Towers",
+    summary:
+      "Fifty kilometres of desert and oil fields, carried by other people's kindness: packed meals, water from strangers, and families who drove out to his tent with dinner. He stayed up to photograph the stars.",
+    source: { label: "VLOG-116, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=lwe2mFt3Vzs", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=lwe2mFt3Vzs",
+    vlog: { number: 116, id: "lwe2mFt3Vzs", published: "2026-11-06" },
+    gallery: [],
+  },
+  {
+    order: 33,
+    slug: "saudi-arabia",
+    name: "Saudi Arabia",
+    iso3: "SAU",
+    displayAnchor: [45.0792, 23.8859],
+    chapter: "gulf",
+    featured: false,
+    coverImage: "/media/journey/saudi-arabia/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith at the Saudi Arabia border post while officers check his papers",
+    summary:
+      "At the border the officers asked for his vehicle registration number, and a bicycle does not have one. A supervisor settled it. On the far side, in Al Khafji, a stranger poured him Arabic coffee.",
+    source: { label: "VLOG-127, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=IgvpgQHOv5U", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=IgvpgQHOv5U",
+    vlog: { number: 127, id: "IgvpgQHOv5U", published: "2026-11-19", odometerKm: 52400 },
+    gallery: [],
+  },
+  {
+    order: 34,
+    slug: "bahrain",
+    name: "Bahrain",
+    iso3: "BHR",
+    displayAnchor: [50.5577, 26.0667],
+    chapter: "gulf",
+    featured: false,
+    coverImage: "/media/journey/bahrain/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith with his loaded bicycle at the Bahrain border gate",
+    summary:
+      "Bicycles are not allowed on the King Fahd Causeway. A friend came out to carry the bike across by road, and immigration gave him 14 days to explore the island.",
+    source: { label: "VLOG-133, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=uSs3rnods8c", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=uSs3rnods8c",
+    vlog: { number: 133, id: "uSs3rnods8c", published: "2026-11-26", odometerKm: 54000 },
+    gallery: [],
+  },
+  {
+    order: 35,
+    slug: "qatar",
+    name: "Qatar",
+    iso3: "QAT",
+    displayAnchor: [51.1839, 25.3548],
+    chapter: "gulf",
+    featured: false,
+    coverImage: "/media/journey/qatar/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith waving beside a car whose driver is saluting, on the road to Qatar",
+    summary:
+      "Desert headwinds held him to 7 or 8 km/h, and by afternoon he had not covered 30 kilometres. It took 73 to reach the end of the day, where Telugu friends were waiting with a shawl, biryani and a bed.",
+    source: { label: "VLOG-137, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=5qkVtXt6LPk", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=5qkVtXt6LPk",
+    vlog: { number: 137, id: "5qkVtXt6LPk", published: "2026-12-03", odometerKm: 54500 },
+    gallery: [],
+  },
+  {
+    order: 36,
+    slug: "united-arab-emirates",
+    name: "United Arab Emirates",
+    iso3: "ARE",
+    displayAnchor: [53.8478, 23.4241],
+    chapter: "gulf",
+    featured: false,
+    coverImage: "/media/journey/united-arab-emirates/vlog.jpg",
+    coverAlt: "Video artwork: Ranjith watching a desert sunset beside his tent and bicycle",
+    summary:
+      "Three days of waiting for a visa, asleep in a mosque, fed and sheltered by strangers from Kerala, Bangladesh and Pakistan. When it came through, friends had been waiting almost three hours at the border with breakfast.",
+    source: { label: "VLOG-143, Ranjith on Wheels (YouTube)", url: "https://www.youtube.com/watch?v=P7X-wPK_Xyk", accessed: "2026-12-25" },
+    videoUrl: "https://www.youtube.com/watch?v=P7X-wPK_Xyk",
+    vlog: { number: 143, id: "P7X-wPK_Xyk", published: "2026-12-12", odometerKm: 55000 },
     gallery: [],
   },
 ];

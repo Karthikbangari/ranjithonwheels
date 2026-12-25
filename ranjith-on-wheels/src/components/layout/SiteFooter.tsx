@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { site } from "@/content/site";
+import { primaryNavLinks } from "@/content/navigation";
 import { socialLinks } from "@/content/socials";
-import { SocialLink } from "@/components/ui/SocialLink";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
@@ -8,11 +9,21 @@ export function SiteFooter() {
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.top}>
-        <p className={styles.message}>{site.message}</p>
-        <div className={styles.socials}>
+      <p className={styles.message}>{site.message}</p>
+      <div className={styles.links}>
+        <nav aria-label="Footer">
+          {primaryNavLinks.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/contact">Contact</Link>
+        </nav>
+        <div>
           {socialLinks.map((social) => (
-            <SocialLink key={social.id} social={social} />
+            <a key={social.id} href={social.url} rel="me noreferrer">
+              {social.label}
+            </a>
           ))}
         </div>
       </div>
@@ -20,9 +31,7 @@ export function SiteFooter() {
         <span>
           &copy; {year} {site.name}
         </span>
-        {site.collaborationEmail ? (
-          <a href={`mailto:${site.collaborationEmail}`}>Collaborations &amp; partnerships</a>
-        ) : null}
+        {site.collaborationEmail ? <a href={`mailto:${site.collaborationEmail}`}>{site.collaborationEmail}</a> : null}
       </div>
     </footer>
   );

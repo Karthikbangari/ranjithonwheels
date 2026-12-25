@@ -8,24 +8,24 @@ import styles from "./Sections.module.css";
 const WIDTH = 1200;
 const HEIGHT = 420;
 
-// Page 12 — leaving the country. The road continues toward the next one. For
-// Slovakia there is no next country: the road leaves Bratislava as a dashed
-// line running off the edge of the map, because the ride is unfinished.
+// Page 12: leaving the country. The road continues toward the next one. For the
+// latest country it is a dashed line toward the place he has said is next,
+// because the ride is unfinished.
 export function ChapterDeparture({ chapter }: { chapter: Chapter }) {
   const { country, next } = chapter;
   const from = country.displayAnchor;
   const to = next?.displayAnchor ?? null;
   const crossing = next ? (seaCrossings[next.slug] ?? null) : null;
 
-  const projection = regionProjection(from, to ?? from, WIDTH, HEIGHT);
+  const projection = regionProjection(from, to ?? site.nextAnchor, WIDTH, HEIGHT);
   const land = landPaths(projection, WIDTH, HEIGHT);
   const here = outline(projection, country.slug);
   const there = next ? outline(projection, next.slug) : null;
   const start = project(projection, from);
-  const end = to ? project(projection, to) : null;
+  const end = project(projection, to ?? site.nextAnchor);
   const route = to
     ? arc(projection, from, to)
-    : `M${start[0]} ${start[1]}C${start[0] + 120} ${start[1] - 40} ${start[0] + 260} ${start[1] - 140} ${WIDTH + 80} ${-20}`;
+    : arc(projection, from, site.nextAnchor);
   const dashed = crossing || !next ? "8 10" : undefined;
 
   return (
@@ -36,7 +36,7 @@ export function ChapterDeparture({ chapter }: { chapter: Chapter }) {
         <p className={styles.lede}>
           {next
             ? `Chapter ${country.order} is ridden. The road ahead turns toward ${next.name}.`
-            : `${site.latestCountry} is where the ride stands today. It leaves${site.latestCity ? ` ${site.latestCity}` : ""} as a dashed line, running off the edge of the map.`}
+            : `${site.latestCity ?? site.latestCountry} is where the ride stands today. ${site.nextCountry} is next, and ${site.destination.name} is where this road is heading.`}
         </p>
       </div>
 
@@ -52,7 +52,7 @@ export function ChapterDeparture({ chapter }: { chapter: Chapter }) {
           <path
             d={route}
             fill="none"
-            stroke={next ? "var(--support)" : "var(--support)"}
+            stroke="var(--support)"
             strokeWidth={3}
             strokeLinecap="round"
             strokeDasharray={dashed}
@@ -73,12 +73,10 @@ export function ChapterDeparture({ chapter }: { chapter: Chapter }) {
           <dt>Behind</dt>
           <dd>{country.name}</dd>
         </div>
-        {next ? (
-          <div>
-            <dt>Ahead</dt>
-            <dd>{next.name}</dd>
-          </div>
-        ) : null}
+        <div>
+          <dt>Ahead</dt>
+          <dd>{next?.name ?? site.nextCountry}</dd>
+        </div>
         {crossing ? (
           <div>
             <dt>Sea crossing</dt>

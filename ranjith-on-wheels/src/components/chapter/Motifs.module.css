@@ -37,12 +37,11 @@
   left: 4%;
   padding: 8px 14px;
   border-radius: var(--radius-control);
-  background: var(--glass);
-  border: 1px solid var(--glass-stroke);
+  background: var(--white);
+  border: 1px solid var(--line);
   color: var(--story-ink);
   font-family: var(--font-data);
   font-size: 0.8rem;
-  letter-spacing: 0.1em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -55,8 +54,8 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: var(--radius-control);
-  background: var(--glass);
-  border: 1px solid var(--glass-stroke);
+  background: var(--white);
+  border: 1px solid var(--line);
   color: var(--story-ink);
   font-size: 0.8rem;
   font-weight: 600;

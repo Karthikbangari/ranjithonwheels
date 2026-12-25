@@ -2,7 +2,9 @@ import { atlasChapters } from "@/content/atlas";
 import { site } from "@/content/site";
 import type { Chapter } from "@/content/chapters";
 import { formatCoords } from "@/lib/coords";
+import { resolveMedia } from "@/lib/media";
 import { CountryCoverImage } from "@/components/journey/CountryCoverImage";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import styles from "./Hero.module.css";
 
@@ -18,12 +20,22 @@ export function ChapterHero({ chapter }: { chapter: Chapter }) {
     <section className={styles.hero} id="chapter-intro">
       <div className={styles.copy}>
         <Eyebrow>
-          Chapter {String(country.order).padStart(2, "0")} of {site.countryCount}
-          {chapterLabel ? ` — ${chapterLabel}` : ""}
+          Country {country.order} of {site.countryCount}
+          {chapterLabel && chapterLabel !== country.name ? `, ${chapterLabel}` : ""}
         </Eyebrow>
         <h1 className={styles.name}>{country.name}</h1>
         <p className={styles.coords}>{formatCoords(country.displayAnchor)}</p>
         {opening ? <p className={styles.opening}>{opening}</p> : null}
+        {country.vlog?.odometerKm ? (
+          <dl className={styles.stats}>
+            <div className={styles.stat}>
+              <dt>On the odometer when he arrived</dt>
+              <dd>
+                {country.vlog.odometerKm.toLocaleString("en-US")} <span>km</span>
+              </dd>
+            </div>
+          </dl>
+        ) : null}
         {story && story.stats.length > 0 ? (
           <dl className={styles.stats}>
             {story.stats.map((stat) => (
@@ -37,10 +49,14 @@ export function ChapterHero({ chapter }: { chapter: Chapter }) {
             ))}
           </dl>
         ) : null}
+        {country.vlog && country.videoUrl ? (
+          <ButtonLink href={country.videoUrl}>Watch VLOG-{country.vlog.number}</ButtonLink>
+        ) : null}
       </div>
-      <div className={styles.media}>
+      <div className={`${styles.media} ${country.vlog ? styles.artwork : ""}`}>
         <CountryCoverImage
           slug={country.slug}
+          hasPhoto={resolveMedia(country).hero !== null}
           anchor={country.displayAnchor}
           src={country.heroImage?.src ?? country.coverImage}
           alt={country.heroImage?.alt ?? country.coverAlt}

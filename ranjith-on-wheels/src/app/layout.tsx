@@ -1,30 +1,18 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope, Geist_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { site, siteUrl } from "@/content/site";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
-  style: ["normal", "italic"],
+  axes: ["wdth"],
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const description = `${site.traveller} has cycled ${site.distanceKm.toLocaleString()}+ kilometres across ${site.countryCount} countries. Follow the journey that continues from ${site.latestCountry}.`;
+const description = `${site.traveller} has cycled ${site.distanceKm.toLocaleString()}+ kilometres across ${site.countryCount} countries. He is now in ${site.latestCity ?? site.latestCountry}, and still riding.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -68,16 +56,8 @@ const structuredData = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable} ${geistMono.variable}`}>
+    <html lang="en" className={archivo.variable}>
       <body>
-          {/* Progressive-enhancement flag: only a browser that actually runs
-              this script ever gets scroll reveals hidden before they play.
-              Without it (JS disabled, or JS fails), .reveal content has no
-              ".js" ancestor to hide behind and simply renders visible — the
-              same lesson CLAUDE.md's decision log already learned once for
-              reduced motion: never let a script be the only reason content
-              is visible. */}
-          <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
           <SkipLink />
           <SiteHeader />
           <main id="main-content" tabIndex={-1}>

@@ -159,7 +159,7 @@ export function SupportUPI() {
         </div>
 
         <a href={payUri} className={styles.payButton}>
-          Pay with UPI →
+          Pay with UPI
         </a>
         <p className={styles.payHint}>
           On a phone this opens your UPI app directly. On a computer, scan the QR code above instead.

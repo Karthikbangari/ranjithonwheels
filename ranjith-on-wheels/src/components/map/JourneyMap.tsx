@@ -1,14 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { geoNaturalEarth1, geoPath, type GeoProjection } from "d3-geo";
 import type { FeatureCollection } from "geojson";
 import { loadWorldFeatures } from "@/lib/map";
 import { findCountryFeature } from "@/lib/countryShape";
 import { journeyCountries } from "@/content/journey";
 import { kindnessCountrySlugs, challengeCountrySlugs } from "@/content/atlas";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import styles from "./JourneyMap.module.css";
 
@@ -68,7 +67,6 @@ export function JourneyMap() {
     <section className={styles.section} id="journey-map">
       <div className={styles.header}>
         <div>
-          <Eyebrow>The world became the road</Eyebrow>
           <h2 className={styles.headline}>Blue is the world. Red is the journey.</h2>
         </div>
         <div className={styles.modeSwitch} role="radiogroup" aria-label="Map mode">
@@ -92,7 +90,7 @@ export function JourneyMap() {
           className={styles.svg}
           viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
           role="img"
-          aria-label={`World map with all ${journeyCountries.length} journey countries highlighted, currently on ${activeCountry.name}`}
+          aria-label={`World map with ${journeyCountries.length} journey countries highlighted, currently on ${activeCountry.name}`}
         >
           <rect width={VIEW_WIDTH} height={VIEW_HEIGHT} className={styles.ocean} />
 
@@ -156,7 +154,7 @@ export function JourneyMap() {
       {/* Below the map, not on top of it — no glass overlay any more. */}
       <div className={styles.panel}>
         <span className={styles.panelOrder}>
-          Country {activeCountry.order} of {journeyCountries.length}
+          Country {activeCountry.order} of {site.countryCount}
         </span>
         <h3 className={styles.panelName}>{activeCountry.name}</h3>
         {activeCountry.summary ? <p className={styles.panelSummary}>{activeCountry.summary}</p> : null}
@@ -182,7 +180,7 @@ export function JourneyMap() {
           </ButtonLink>
         </div>
 
-        {/* CLAUDE.md §10: a real, visually-ordered list of all 23
+        {/* CLAUDE.md §10: a real, visually-ordered list of all the
             countries — keyboard and screen-reader navigation that never
             depends on interacting with the map graphic at all. */}
         <details className={styles.countryList}>
@@ -201,9 +199,6 @@ export function JourneyMap() {
             ))}
           </ol>
         </details>
-        <Link href={`/journey/${activeCountry.slug}`} className={styles.fullChapterLink}>
-          Read the full chapter
-        </Link>
       </div>
     </section>
   );

@@ -21,7 +21,10 @@ describe("chapters", () => {
     expect(buildChapter("india")!.next?.slug).toBe("sri-lanka");
     expect(buildChapter("slovakia")!.next?.slug).toBe("czech-republic");
     expect(buildChapter("slovakia")!.previous?.slug).toBe("hungary");
-    expect(buildChapter("czech-republic")!.next).toBeNull();
+    // The numbering skips from 24 to 27; the road does not.
+    expect(buildChapter("czech-republic")!.next?.slug).toBe("romania");
+    expect(buildChapter("romania")!.previous?.slug).toBe("czech-republic");
+    expect(buildChapter("united-arab-emirates")!.next).toBeNull();
     expect(buildChapter("czech-republic")!.previous?.slug).toBe("slovakia");
   });
 
@@ -41,6 +44,16 @@ describe("chapters", () => {
       "hungary",
       "slovakia",
       "czech-republic",
+      "romania",
+      "serbia",
+      "bulgaria",
+      "greece",
+      "turkey",
+      "kuwait",
+      "saudi-arabia",
+      "bahrain",
+      "qatar",
+      "united-arab-emirates",
     ];
     for (const slug of pending) {
       const chapter = buildChapter(slug)!;
@@ -56,7 +69,7 @@ describe("chapters", () => {
     // South Korea has a long summary: it becomes chapter notes, not a headline.
     expect(buildChapter("south-korea")!.opening).toBeNull();
     expect(buildChapter("south-korea")!.notes).toContain("camping culture");
-    // Europe has neither.
+    // France has neither.
     expect(buildChapter("france")!.opening).toBeNull();
     expect(buildChapter("france")!.notes).toBeNull();
   });

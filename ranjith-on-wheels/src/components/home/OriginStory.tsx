@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import styles from "./OriginStory.module.css";
 
 // CLAUDE.md §0 decision #16: the owner-supplied "original inspiration text",
@@ -13,27 +12,26 @@ const beats = [
 
 export function OriginStory() {
   return (
-    <section className={`${styles.section} fade`} id="story">
+    <section className={styles.section} id="story">
+      <div className={`${styles.copy} fade`}>
+        <h2 className={styles.headline}>A promise can become a road.</h2>
+        <div className={styles.beats}>
+          {beats.map((beat) => (
+            <p key={beat}>{beat}</p>
+          ))}
+          <Link href="/about" className={styles.link}>
+            Read the full story
+          </Link>
+        </div>
+      </div>
       <div className={styles.media}>
         <Image
-          src="/media/story/origin-portrait.jpg"
-          alt="Ranjith sitting quietly on a dock, looking out over open water"
+          src="/media/journey/malaysia/cover.jpg"
+          alt="Ranjith riding a loaded touring bicycle with arms outstretched down a farm track in Malaysia"
           fill
-          sizes="(max-width: 899px) 100vw, 45vw"
+          sizes="100vw"
           className={styles.image}
         />
-      </div>
-      <div className={styles.copy}>
-        <Eyebrow>The origin</Eyebrow>
-        <h2 className={styles.headline}>A promise can become a road.</h2>
-        <ul className={styles.beats}>
-          {beats.map((beat) => (
-            <li key={beat}>{beat}</li>
-          ))}
-        </ul>
-        <Link href="/about" className={styles.link}>
-          Read the full story
-        </Link>
       </div>
     </section>
   );

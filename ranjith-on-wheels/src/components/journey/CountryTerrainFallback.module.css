@@ -5,11 +5,11 @@
   height: 100%;
   display: block;
   /* Same colour as the sea rectangle, so a letterbox never shows as a seam. */
-  background: var(--sea);
+  background: var(--sky);
 }
 
 .sea {
-  fill: var(--sea);
+  fill: var(--sky);
 }
 
 .land {

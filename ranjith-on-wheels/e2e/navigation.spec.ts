@@ -18,7 +18,7 @@ test.describe("primary navigation", () => {
       ["Support", "/support"],
       ["About", "/about"],
     ] as const) {
-      await page.getByRole("link", { name: label, exact: true }).click();
+      await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: label, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`${path}$`));
       await page.goBack();
     }

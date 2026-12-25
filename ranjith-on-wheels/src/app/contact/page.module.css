@@ -7,7 +7,7 @@
 }
 
 .headline {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-size: var(--text-display-l);
   max-width: 18ch;
 }
 
@@ -42,13 +42,12 @@
 }
 
 .cardLabel {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--ink-soft);
 }
 
 .cardValue {
-  font-family: var(--font-display);
+  font-weight: 650;
+  font-stretch: 115%;
   font-size: 1.3rem;
 }

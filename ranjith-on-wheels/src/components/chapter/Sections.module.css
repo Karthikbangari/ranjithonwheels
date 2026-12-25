@@ -6,7 +6,7 @@
  */
 
 .credits {
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 0 var(--page-gutter) 8px;
   background: var(--white);
@@ -15,7 +15,7 @@
 /* ── shared type ───────────────────────────────────────────────────────── */
 .head {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 0 var(--page-gutter);
   display: flex;
@@ -29,7 +29,7 @@
 }
 
 .h3 {
-  font-size: 1.15rem;
+  font-size: 1.3rem;
 }
 
 .lede {
@@ -42,7 +42,7 @@
 /* ── Pages 6 & 12: regional route maps ─────────────────────────────────── */
 .arrival,
 .departure {
-  padding: clamp(48px, 8vh, 96px) 0;
+  padding: clamp(64px, 11vh, 128px) 0;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -54,15 +54,15 @@
 }
 
 .mapCard {
+  clip-path: var(--cut);
   position: relative;
   width: calc(100% - 2 * var(--page-gutter));
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
   aspect-ratio: 1200 / 460;
   border-radius: var(--radius-media);
   overflow: hidden;
   background: var(--sky);
-  border: 1px solid var(--line);
 }
 
 .mapSvg {
@@ -76,22 +76,19 @@
   left: 16px;
   bottom: 12px;
   font-family: var(--font-data);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   color: var(--ink-soft);
 }
 
 .seaLabel {
   font-family: var(--font-data);
   font-size: 13px;
-  letter-spacing: 0.14em;
   fill: var(--support);
 }
 
 .meta {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 0 var(--page-gutter);
   display: grid;
@@ -110,19 +107,18 @@
 .meta dt {
   font-family: var(--font-data);
   font-size: var(--text-data);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 .meta dd {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-weight: 650;
+  font-stretch: 115%;
+  font-size: 1.3rem;
 }
 
 /* ── Page 7: the road ──────────────────────────────────────────────────── */
 .road {
-  padding: clamp(48px, 8vh, 96px) 0;
+  padding: clamp(64px, 11vh, 128px) 0;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -131,7 +127,7 @@
 
 .roadPanel {
   width: calc(100% - 2 * var(--page-gutter));
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 0.45fr) minmax(0, 1fr);
@@ -150,8 +146,12 @@
 }
 
 .odometer span {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 680;
+  font-stretch: 118%;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--route);
 }
 
 .odometer small {
@@ -181,12 +181,11 @@
 .stepIndex {
   font-family: var(--font-data);
   font-size: var(--text-data);
-  letter-spacing: 0.1em;
   color: var(--support);
 }
 
 .stepLabel {
-  font-size: 1.05rem;
+  font-size: 1.3rem;
 }
 
 .stepText {
@@ -203,9 +202,9 @@
 
 /* ── Page 8: the natural environment ───────────────────────────────────── */
 .environment {
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
-  padding: clamp(48px, 8vh, 96px) var(--page-gutter);
+  padding: clamp(64px, 11vh, 128px) var(--page-gutter);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -214,7 +213,7 @@
 
 /* ── Page 9: the discovery ──────────────────────────────────────────────── */
 .discovery {
-  padding: clamp(48px, 8vh, 96px) 0;
+  padding: clamp(64px, 11vh, 128px) 0;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -223,7 +222,7 @@
 
 .discoveryList {
   width: calc(100% - 2 * var(--page-gutter));
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
@@ -245,7 +244,7 @@
 
 /* ── Page 10: the people / the memory ──────────────────────────────────── */
 .memory {
-  padding: clamp(48px, 8vh, 96px) 0;
+  padding: clamp(64px, 11vh, 128px) 0;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -254,7 +253,7 @@
 
 .filmStrip {
   width: calc(100% - 2 * var(--page-gutter));
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
@@ -268,6 +267,7 @@
 }
 
 .window {
+  clip-path: var(--cut);
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
@@ -289,9 +289,7 @@
 .stamp {
   position: absolute;
   font-family: var(--font-data);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   color: var(--ink-soft);
 }
 
@@ -320,13 +318,12 @@
 .frameNo {
   font-family: var(--font-data);
   font-size: var(--text-data);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--support);
 }
 
 .frameCaption strong {
-  font-family: var(--font-display);
+  font-weight: 650;
+  font-stretch: 115%;
   font-size: 1.1rem;
 }
 
@@ -337,7 +334,7 @@
 
 /* ── Page 11: the signature moment ─────────────────────────────────────── */
 .signature {
-  padding: clamp(48px, 8vh, 96px) 0;
+  padding: clamp(64px, 11vh, 128px) 0;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -345,12 +342,14 @@
 }
 
 .signatureStage {
+  clip-path: var(--cut);
   width: calc(100% - 2 * var(--page-gutter));
   max-width: 900px;
   margin: 0 auto;
 }
 
 .photoStage {
+  clip-path: var(--cut);
   position: relative;
   aspect-ratio: 5 / 2;
   border-radius: var(--radius-media);
@@ -375,8 +374,6 @@
 .provenance {
   font-family: var(--font-data);
   font-size: var(--text-data);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-soft);
 }
 
@@ -397,7 +394,7 @@
 /* ── Notes (a long summary, no story pages yet) and Bhagira ─────────────── */
 .notes,
 .bhagira {
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: clamp(40px, 6vh, 72px) var(--page-gutter);
   display: flex;
@@ -424,15 +421,20 @@
 .nextLabel {
   display: block;
   margin-bottom: 8px;
+  letter-spacing: 0;
+  font-stretch: 100%;
+  font-weight: 600;
+  line-height: 1.4;
   font-family: var(--font-data);
   font-size: var(--text-data);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 .nextLink {
   font-size: var(--text-display-l);
+  font-weight: 680;
+  font-stretch: 118%;
+  letter-spacing: -0.035em;
   line-height: 1.05;
   color: var(--ink);
 }

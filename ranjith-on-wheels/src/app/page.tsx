@@ -1,5 +1,6 @@
 import { HeroJourney } from "@/components/home/HeroJourney";
 import { OriginStory } from "@/components/home/OriginStory";
+import { LatestCountries } from "@/components/home/LatestCountries";
 import { JourneyMap } from "@/components/map/JourneyMap";
 import { ChapterJourney } from "@/components/home/ChapterJourney";
 import { HumanGallery } from "@/components/home/HumanGallery";
@@ -11,6 +12,8 @@ export default function Home() {
   return (
     <>
       <HeroJourney />
+
+      <LatestCountries />
 
       <OriginStory />
 
