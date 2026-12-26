@@ -20,6 +20,9 @@ export function CountryView({ lang, slug }: { lang: Lang; slug: string }) {
   const country = countries[at];
   const [previous, next] = [countries[at - 1], countries[at + 1]];
   const [cover, ...gallery] = country.photos;
+  // Three or more photographs taken on an upright phone share one row, and a wide one keeps its own.
+  const shape = (index: number) => { const [w, h] = (sizes as unknown as Record<string, [number, number]>)[photoSrc(slug, index + 1)]; return w / h; };
+  const uprights = gallery.filter((_, index) => shape(index) < 0.6).length > 2;
   const onward = next ?? countries[0];
   const say = words[lang];
   const hue = (hues as Record<string, number>)[slug];
@@ -57,13 +60,13 @@ export function CountryView({ lang, slug }: { lang: Lang; slug: string }) {
         </div>
       </section>
 
-      <section className={styles.gallery} aria-label={say.photos}>
+      <section className={styles.gallery} data-uprights={uprights || undefined} aria-label={say.photos}>
         {gallery.map((photo, index) => {
           const src = photoSrc(slug, index + 1);
           const [width, height] = (sizes as unknown as Record<string, [number, number]>)[src];
           return (
             <div key={src} className="drift" style={{ "--ratio": width / height } as CSSProperties}>
-              <Image src={src} alt={photo.alt} width={width} height={height} sizes={`(max-width: 860px) 100vw, ${gallery.length === 1 || width / height > 1.7 ? 100 : 66}vw`} />
+              <Image src={src} alt={photo.alt} width={width} height={height} sizes={`(max-width: 860px) 100vw, ${gallery.length === 1 || width / height > 1.7 ? 100 : uprights ? 38 : 66}vw`} />
             </div>
           );
         })}

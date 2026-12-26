@@ -418,7 +418,13 @@ export const countries: Country[] = [
     headline: "Ninety cold kilometres to Bratislava.",
     story: ["Steady rain, not much food and less energy. Then the lights of the city."],
     source: "His own videos, September 2026",
-    photos: [{ alt: "Ranjith riding a path between fields under a grey sky" }, { alt: "Ranjith talking with a cyclist in a red vest beside the water" }],
+    photos: [
+      { alt: "Ranjith riding a path between fields under a grey sky" },
+      { alt: "Ranjith talking with a cyclist in a red vest beside the water" },
+      { alt: "Ranjith, in black with sunglasses, standing between two smiling men on a green steel bridge in Bratislava, the river and city behind them", focus: "50% 48%" },
+      { alt: "Ranjith resting his hand on the shoulder of a man in a cream hoodie, both laughing, as a red tram crosses the bridge in Bratislava", focus: "50% 52%" },
+      { alt: "A selfie on the bridge in Bratislava at sunset: a bearded man in mirrored glasses, with Ranjith beside him", focus: "50% 42%" },
+    ],
   },
   {
     slug: "czech-republic",

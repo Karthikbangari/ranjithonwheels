@@ -12,6 +12,7 @@
 
 .gallery { display: flex; flex-wrap: wrap; gap: 12px; }
 .gallery > div { flex: var(--ratio) 1 calc(var(--ratio) * 30vw); }
+@media (min-width: 861px) { .gallery[data-uprights] > div { flex-basis: calc(var(--ratio) * 53vw); } }
 .gallery img { width: 100%; height: auto; }
 
 .onward { position: relative; display: block; height: 84svh; overflow: hidden; }
