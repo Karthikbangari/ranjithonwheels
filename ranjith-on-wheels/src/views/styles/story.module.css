@@ -1,0 +1,37 @@
+/* The date or the sum stands behind the photograph; the words stand in front. */
+.chapter { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; column-gap: 2vw; padding: clamp(60px, 8vw, 150px) var(--gutter) 0; overflow: clip; }
+.mark { grid-column: 1 / -1; grid-row: 1; font-family: var(--display); font-size: min(clamp(64px, 15.5vw, 300px), 168vw / var(--letters)); line-height: 0.9; letter-spacing: -0.04em; color: oklch(0.55 0.13 55); white-space: nowrap; }
+.chapter[data-side="right"] .mark { text-align: right; }
+.photo { z-index: 1; grid-row: 2; grid-column: 1 / 8; margin-top: clamp(-90px, -4.6vw, -20px); background: var(--quiet); }
+.chapter[data-photo="tall"] .photo { grid-column: 2 / 7; }
+.chapter[data-side="right"] .photo { grid-column: 6 / -1; }
+.chapter[data-side="right"][data-photo="tall"] .photo { grid-column: 7 / 12; }
+.photo img { object-fit: cover; }
+.text { z-index: 2; grid-row: 2; grid-column: 8 / -1; align-self: center; display: grid; gap: 0.9em; padding-bottom: 10px; font-size: var(--t-lede); }
+.chapter[data-side="right"] .text { grid-column: 1 / 6; padding-right: 1.4vw; }
+.chapter[data-photo="none"] .text { grid-column: 1 / 9; padding-top: 26px; }
+.chapter[data-side="right"][data-photo="none"] .text { grid-column: 5 / -1; }
+.text h2 { margin-bottom: 0.1em; font-size: var(--t-title); }
+.mark:lang(te) { font-size: min(clamp(48px, 11vw, 210px), 130vw / var(--letters)); line-height: 1.25; letter-spacing: 0; }
+.text:lang(te) h2 { font-size: calc(var(--t-title) * 0.86); }
+
+.lessons { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); margin-top: var(--space); }
+.sky { min-height: 100svh; }
+.sky img { object-fit: cover; object-position: 50% 40%; }
+.lessons > div:last-child { padding: var(--space) var(--gutter) var(--space) 5vw; }
+.lessons h2 { font-size: var(--t-sub); }
+.lessons ul { margin: clamp(30px, 4vw, 70px) 0; display: grid; gap: clamp(30px, 3.4vw, 60px); }
+.lessons h3 { font-size: var(--t-title); line-height: 1.04; color: var(--marigold); }
+.lessons h3:lang(te) { line-height: 1.26; }
+.lessons li p { margin-top: 10px; max-width: 32em; font-size: var(--t-lede); }
+
+@media (max-width: 860px) {
+  .mark { font-size: min(20vw, 172vw / var(--letters)); }
+  .mark:lang(te) { font-size: min(15vw, 130vw / var(--letters)); }
+  .chapter[data-side] .photo, .chapter[data-side][data-photo] .photo, .chapter[data-side] .text, .chapter[data-side][data-photo] .text { grid-column: 1 / -1; }
+  .photo { margin: -2.4vw calc(var(--gutter) * -1) 0; }
+  .chapter[data-side] .text { grid-row: 3; padding: 26px 0 0; }
+  .chapter[data-photo="none"] .text { padding-top: 14px; }
+  .lessons { grid-template-columns: minmax(0, 1fr); }
+  .lessons > div:last-child { padding-left: var(--gutter); }
+}

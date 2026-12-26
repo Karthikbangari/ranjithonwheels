@@ -1,0 +1,51 @@
+.worlds { background: #ffc04a; color: #241200; }
+.worlds h2 { padding: var(--space) var(--gutter) clamp(34px, 4vw, 70px); font-family: var(--font-cover), var(--font-title), Georgia, serif; font-size: clamp(50px, 9vw, 180px); font-weight: 500; line-height: 0.92; letter-spacing: -0.04em; }
+html:lang(te) .worlds h2 { font-size: clamp(36px, 6vw, 116px); line-height: 1.22; letter-spacing: 0; }
+.slices > li { position: relative; }
+.photo { position: relative; height: 70svh; }
+.photo img { object-fit: cover; object-position: var(--focus); }
+.slices button { display: none; }
+.glass { padding: 26px var(--gutter) 46px; }
+.region { font-weight: 700; }
+.glass h3 { margin: 4px 0 10px; font-family: var(--font-cover), var(--font-title), Georgia, serif; font-size: clamp(30px, 3.2vw, 60px); font-weight: 500; line-height: 1.04; }
+html:lang(te) .glass h3 { font-size: clamp(24px, 2.4vw, 42px); line-height: 1.28; }
+.glass p { font-size: var(--t-lede); line-height: 1.35; }
+.glass ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 16px; }
+.glass a { display: inline-block; padding: 6px 0; font-weight: 650; text-decoration: underline; text-underline-offset: 5px; }
+.glass a:hover { text-decoration-thickness: 3px; }
+
+[data-live] .slices { touch-action: pan-y; position: relative; height: 100svh; min-height: 620px; overflow: clip; background: #0b0a14; }
+[data-live] .slices > li { position: absolute; inset: 0; pointer-events: none; clip-path: polygon(calc(var(--a) * 1% + 2.6vw) 0, calc(var(--b) * 1% + 2.6vw - 3px) 0, calc(var(--b) * 1% - 2.6vw - 3px) 100%, calc(var(--a) * 1% - 2.6vw) 100%); transition: clip-path 0.9s cubic-bezier(0.22, 0.8, 0.2, 1); }
+[data-live] .photo { position: absolute; inset: 0; height: auto; pointer-events: auto; transform: translateX(var(--sx)); transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.2, 1); }
+[data-live] .slices button { position: absolute; top: 0; bottom: 0; left: calc(var(--left) * 1%); display: flex; align-items: end; justify-content: center; width: calc(var(--wide) * 1%); padding: 0 0 34px; border: 0; background: linear-gradient(rgba(11, 10, 20, 0) 45%, rgba(11, 10, 20, 0.82)); color: #fff; cursor: pointer; pointer-events: auto; }
+[data-live] .slices button span { writing-mode: vertical-rl; rotate: 180deg; font-size: clamp(20px, 1.9vw, 34px); font-weight: 700; line-height: 1.1; white-space: nowrap; }
+[data-live] .slices button:focus-visible { outline: 4px solid #fff; outline-offset: -12px; }
+[data-live] .slices [data-open] button { background: none; pointer-events: none; }
+[data-live] .slices [data-open] button span { opacity: 0; }
+[data-live] .glass { position: absolute; left: calc(var(--left) * 1% + 4.4vw); bottom: 34px; width: min(560px, calc(var(--wide) * 1% - 10vw)); padding: 24px 28px 22px; background: rgba(11, 10, 20, 0.62); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; visibility: hidden; pointer-events: auto; }
+[data-live] [data-open] .glass { visibility: visible; animation: glass 0.7s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+[data-live] .region { color: #ffc04a; }
+@keyframes glass { from { opacity: 0; transform: translateY(40px); } }
+
+@media (max-aspect-ratio: 1/1) {
+  [data-live] .slices > li { clip-path: polygon(0 calc(var(--a) * 1% + 2.4vw), 100% calc(var(--a) * 1% - 2.4vw), 100% calc(var(--b) * 1% - 2.4vw - 3px), 0 calc(var(--b) * 1% + 2.4vw - 3px)); }
+  [data-live] .slices { height: 118svh; min-height: 820px; }
+  [data-live] .photo { transform: translateY(var(--sy)); }
+  [data-live] .slices button { left: 0; right: 0; bottom: auto; top: calc(var(--left) * 1%); width: 100%; height: calc(var(--wide) * 1%); align-items: center; justify-content: start; padding: 0 var(--gutter); background: linear-gradient(90deg, rgba(11, 10, 20, 0.75), rgba(11, 10, 20, 0) 80%); }
+  [data-live] .slices button span { writing-mode: horizontal-tb; rotate: none; font-size: 21px; }
+  [data-live] .glass { left: 14px; bottom: calc(100% - (var(--left) + var(--wide)) * 1% + 4.6vw); width: calc(100% - 28px); padding: 16px 18px 12px; }
+  [data-live] .glass ul { gap: 0 16px; margin-top: 8px; }
+  [data-live] .glass p { font-size: 17px; }
+  [data-live] .glass h3 { font-size: 27px; margin: 2px 0 6px; }
+}
+
+/* A phone on its side. */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  [data-live] .slices { min-height: 340px; }
+  [data-live] .glass { bottom: 14px; padding: 12px 18px; }
+  [data-live] .glass h3 { font-size: 24px; margin: 0 0 4px; }
+  [data-live] .glass p { font-size: 16px; }
+  [data-live] .glass ul { gap: 0 16px; margin-top: 4px; }
+}
+/* Blurring what is behind the glass is the costliest thing a phone can be asked to do. */
+@media (pointer: coarse) { [data-live] .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(11, 10, 20, 0.84); } }

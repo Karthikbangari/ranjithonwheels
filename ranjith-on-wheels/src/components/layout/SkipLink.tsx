@@ -4,7 +4,7 @@
 // unless the user has "Full Keyboard Access" enabled, since that browser
 // excludes links (but not buttons) from the default tab order. A button
 // that focuses the target programmatically works everywhere.
-export function SkipLink() {
+export function SkipLink({ lang }: { lang: "en" | "te" }) {
   return (
     <button
       type="button"
@@ -15,7 +15,7 @@ export function SkipLink() {
         target?.scrollIntoView();
       }}
     >
-      Skip to content
+      {lang === "te" ? "నేరుగా విషయానికి" : "Skip to content"}
     </button>
   );
 }

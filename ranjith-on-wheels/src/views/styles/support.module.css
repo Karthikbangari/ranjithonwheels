@@ -1,0 +1,6 @@
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 8vw; padding: var(--space) var(--gutter); }
+.more h2 { font-size: var(--t-sub); margin-bottom: 24px; }
+.more li, .more summary { padding: 16px 0; border-top: 1px solid var(--line); }
+.more summary { cursor: pointer; font-weight: 600; }
+.more details p { padding: 0 0 20px; max-width: 38em; color: var(--ink-soft); }
+@media (max-width: 860px) { .more { grid-template-columns: minmax(0, 1fr); } }

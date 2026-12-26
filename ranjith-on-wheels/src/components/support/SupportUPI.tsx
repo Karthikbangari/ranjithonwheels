@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { upiConfig, buildUpiUri } from "@/content/support";
+import type { Lang } from "@/content/lang";
+import { upiConfig, buildUpiUri, supportWords } from "@/content/support";
 import styles from "./SupportUPI.module.css";
 
 const PRESET_AMOUNTS = [100, 500, 1000];
@@ -16,7 +16,8 @@ function parseCustomAmount(raw: string): number | null {
   return Math.floor(value);
 }
 
-export function SupportUPI() {
+export function SupportUPI({ lang }: { lang: Lang }) {
+  const say = supportWords[lang];
   const [copied, setCopied] = useState(false);
   const [selectedPreset, setSelectedPreset] = useState<number | null>(null);
   const [customAmount, setCustomAmount] = useState("");
@@ -28,7 +29,7 @@ export function SupportUPI() {
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(upiConfig.manualUpiId);
+      await navigator.clipboard.writeText(upiConfig.upiId);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -45,25 +46,19 @@ export function SupportUPI() {
   return (
     <section className={styles.section} id="upi">
       <div className={styles.intro}>
-        <Eyebrow>Support directly via UPI</Eyebrow>
-        <h2 className={styles.headline}>Choose the option that works in your UPI app.</h2>
+        <h2 className={styles.headline}>{say.title}</h2>
         <p className={styles.body}>
-          Support can become a meal, a safe night, a bicycle repair, a border crossing or the next
-          story shared from the road. Choose whatever amount feels right — there is no fixed price
-          on the road ahead.
+          {say.body}
         </p>
-        <span className={styles.recipient}>Recipient: {upiConfig.recipientDisplayName}</span>
+        <span className={styles.recipient}>{say.recipient}: {upiConfig.recipientDisplayName}</span>
         <p className={styles.disclosure}>
-          This is a direct personal transfer over India&apos;s UPI network — not a registered
-          charity and not tax-deductible. No card or bank details are collected by this website;
-          scanning a QR or entering the UPI ID opens your own banking or UPI app to complete the
-          transfer.
+          {say.disclosure}
         </p>
-        <p className={styles.appRow}>Works with Google Pay, PhonePe, Paytm, BHIM and any UPI app.</p>
+        <p className={styles.appRow}>{say.apps}</p>
       </div>
 
       <div className={styles.panel}>
-        <div className={styles.amounts} role="group" aria-label="Choose an amount">
+        <div className={styles.amounts} role="group" aria-label={say.choose}>
           {PRESET_AMOUNTS.map((value) => (
             <button
               key={value}
@@ -84,14 +79,14 @@ export function SupportUPI() {
               setSelectedPreset(null);
             }}
           >
-            Custom
+            {say.custom}
           </button>
         </div>
 
         {customActive ? (
           <div className={styles.customRow}>
             <label htmlFor="custom-amount" className="sr-only">
-              Custom amount in rupees
+              {say.customLabel}
             </label>
             <span className={styles.customPrefix} aria-hidden="true">
               ₹
@@ -102,7 +97,7 @@ export function SupportUPI() {
               inputMode="numeric"
               min={1}
               step={1}
-              placeholder="Enter an amount"
+              placeholder={say.enter}
               className={styles.customInput}
               value={customAmount}
               onChange={(event) => setCustomAmount(event.target.value)}
@@ -111,59 +106,49 @@ export function SupportUPI() {
         ) : null}
         {customActive && customAmount.trim() && customValue === null ? (
           <p className={styles.customError} role="alert">
-            Enter a whole number greater than zero.
+            {say.invalid}
           </p>
         ) : null}
 
+        <a href={payUri} className={styles.payButton}>
+          {say.pay}{amount ? ` ₹${amount.toLocaleString("en-IN")}` : ""}
+        </a>
+        <p className={styles.payHint}>
+          {say.hint}
+        </p>
+
         <div className={styles.qrWrap}>
-          {amount ? (
-            <div className={styles.qrGenerated}>
-              <QRCodeSVG value={payUri} size={220} level="M" marginSize={2} />
-            </div>
-          ) : (
-            /* Plain <img>, not next/image: the QR must reach the browser at
-               native resolution with no resize/format/quality pass — anything
-               reprocessed here risks becoming unscannable. See CLAUDE.md §9.2.
-               This original photograph is only ever shown when no amount is
-               selected; picking an amount switches to a freshly generated
-               code above (buildUpiUri), never a modification of this file. */
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={upiConfig.qrImage}
-              alt={`UPI QR code for ${upiConfig.recipientDisplayName}`}
-              width={930}
-              height={1600}
-              className={styles.qrImage}
+          <div className={styles.qrGenerated}>
+            <QRCodeSVG
+              value={payUri}
+              size={240}
+              level="M"
+              marginSize={4}
+              title={`UPI QR code for ${upiConfig.recipientDisplayName}, ${upiConfig.upiId}`}
             />
-          )}
+          </div>
           <span className={styles.qrCaption}>
-            {amount ? `Scan to pay ₹${amount.toLocaleString("en-IN")}` : "Scan with any UPI app"}
+            {amount ? say.scanFor(amount.toLocaleString("en-IN")) : say.scan}
           </span>
         </div>
 
         <div className={styles.method}>
-          <span className={styles.methodLabel}>Or pay to this UPI ID</span>
+          <span className={styles.methodLabel}>{say.orId}</span>
           <div className={styles.idRow}>
-            <span className={styles.idValue}>{upiConfig.manualUpiId}</span>
+            <span className={styles.idValue}>{upiConfig.upiId}</span>
             <button
               type="button"
               className={`${styles.copyButton} ${copied ? styles.copyButtonCopied : ""}`}
               onClick={handleCopy}
             >
-              {copied ? "Copied" : "Copy UPI ID"}
+              {copied ? say.copied : say.copy}
             </button>
             <span aria-live="polite" className="sr-only">
-              {copied ? "UPI ID copied to clipboard" : ""}
+              {copied ? say.copied : ""}
             </span>
           </div>
         </div>
 
-        <a href={payUri} className={styles.payButton}>
-          Pay with UPI →
-        </a>
-        <p className={styles.payHint}>
-          On a phone this opens your UPI app directly. On a computer, scan the QR code above instead.
-        </p>
       </div>
     </section>
   );

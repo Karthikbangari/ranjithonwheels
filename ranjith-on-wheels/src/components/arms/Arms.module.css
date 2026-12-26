@@ -1,0 +1,44 @@
+.track { --p: 1; --x: 0; background: #0a6f7d; color: #fff; }
+.stage { position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: linear-gradient(#0a5f7d, #0f8f8b 62%, #ffc98a); }
+.number { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-cover), Georgia, serif; font-size: 118svh; font-weight: 600; line-height: 0.7; letter-spacing: -0.06em; font-variant-numeric: lining-nums; color: #ffe9c4; transform: translateX(calc(var(--x) * -16px)) scale(calc(0.8 + var(--p) * 0.2)); }
+.front { clip-path: inset(0 0 0 calc(50% + 29.5svh)); pointer-events: none; }
+.him { will-change: transform; position: absolute; left: 50%; bottom: -7svh; height: 94svh; aspect-ratio: 1983 / 2000; transform-origin: 50% 100%; transform: translate(calc(-50% + var(--x) * -10px), calc((1 - var(--p)) * 26%)) scale(calc(0.8 + var(--p) * 0.2)); }
+.him img { object-fit: contain; object-position: 50% 100%; }
+/* The fingertip that would show past the top of the six. */
+@media (min-aspect-ratio: 1/1) { .him img { clip-path: polygon(0 0, 95.5% 0, 95.5% 18%, 100% 28%, 100% 100%, 0 100%); } }
+.words { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: end; gap: 40px; padding: 0 var(--gutter) 74px; }
+.words p { max-width: 11em; font-size: var(--t-lede); font-weight: 600; line-height: 1.25; color: #10222a; }
+.words p:first-child { font-family: var(--font-cover), var(--font-title), Georgia, serif; font-size: var(--t-sub); font-weight: 600; max-width: 8em; }
+.words p:last-child { text-align: right; }
+[data-live] .track { height: 220svh; }
+[data-live] .stage { position: sticky; top: 0; }
+
+.honours { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: #ffc98a; color: #10222a; }
+.photo { min-height: 90svh; }
+.photo img { object-fit: cover; }
+.honours > div:last-child { align-self: center; padding: var(--space) var(--gutter) var(--space) 5vw; }
+.honours h2 { font-family: var(--font-cover), var(--font-title), Georgia, serif; font-size: var(--t-title); font-weight: 500; }
+.honours ul { display: grid; gap: clamp(24px, 2.6vw, 44px); margin-top: clamp(30px, 3.6vw, 64px); }
+.honours h3 { font-size: var(--t-sub); font-weight: 700; }
+.honours li p { margin-top: 6px; font-size: var(--t-lede); }
+@media (max-aspect-ratio: 1/1) {
+  [data-live] .track { height: 170svh; }
+  .number { place-items: start center; padding-top: 21svh; font-size: 86vw; }
+  .front { display: none; }
+  .him { height: auto; width: max(106vw, min(118vw, 74svh)); }
+  .words { flex-direction: column; align-items: start; gap: 4px; padding-bottom: 64px; background: #ffc98a; padding-top: 16px; }
+  .words p { max-width: none; }
+  .words p:first-child { max-width: none; }
+  .words p:last-child { text-align: left; }
+  .him { bottom: 150px; }
+  .honours { grid-template-columns: minmax(0, 1fr); }
+  .photo { min-height: 60svh; }
+  .honours > div:last-child { padding-left: var(--gutter); }
+}
+
+/* A phone on its side. */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .stage { min-height: 0; }
+  .words { padding-bottom: 58px; }
+  .words p { font-size: 16px; }
+}

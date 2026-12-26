@@ -1,0 +1,514 @@
+{
+ "/media/journey/australia/1.jpg": [
+  3840,
+  1888
+ ],
+ "/media/journey/australia/2.jpg": [
+  2881,
+  3840
+ ],
+ "/media/journey/australia/3.jpg": [
+  2880,
+  3840
+ ],
+ "/media/journey/australia/4.jpg": [
+  3840,
+  2900
+ ],
+ "/media/journey/australia/5.jpg": [
+  2944,
+  3840
+ ],
+ "/media/journey/austria/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/austria/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/bahrain/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/bahrain/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/bulgaria/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/bulgaria/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/cambodia/1.jpg": [
+  3840,
+  2876
+ ],
+ "/media/journey/cambodia/2.jpg": [
+  2353,
+  3840
+ ],
+ "/media/journey/china/1.jpg": [
+  3840,
+  2882
+ ],
+ "/media/journey/china/2.jpg": [
+  3840,
+  3322
+ ],
+ "/media/journey/china/3.jpg": [
+  3840,
+  1640
+ ],
+ "/media/journey/china/4.jpg": [
+  3840,
+  1734
+ ],
+ "/media/journey/croatia/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/croatia/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/czech-republic/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/czech-republic/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/france/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/france/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/germany/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/germany/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/germany/3.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/greece/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/greece/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/hungary/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/hungary/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/india/1.jpg": [
+  3840,
+  2296
+ ],
+ "/media/journey/india/10.jpg": [
+  1721,
+  3840
+ ],
+ "/media/journey/india/11.jpg": [
+  2475,
+  3840
+ ],
+ "/media/journey/india/2.jpg": [
+  2281,
+  3840
+ ],
+ "/media/journey/india/3.jpg": [
+  2976,
+  3840
+ ],
+ "/media/journey/india/4.jpg": [
+  3840,
+  1502
+ ],
+ "/media/journey/india/5.jpg": [
+  3840,
+  2121
+ ],
+ "/media/journey/india/6.jpg": [
+  3840,
+  1924
+ ],
+ "/media/journey/india/7.jpg": [
+  3840,
+  3019
+ ],
+ "/media/journey/india/8.jpg": [
+  3840,
+  1728
+ ],
+ "/media/journey/india/9.jpg": [
+  3165,
+  3840
+ ],
+ "/media/journey/indonesia/1.jpg": [
+  3840,
+  3198
+ ],
+ "/media/journey/indonesia/2.jpg": [
+  3083,
+  3840
+ ],
+ "/media/journey/indonesia/3.jpg": [
+  3616,
+  3840
+ ],
+ "/media/journey/indonesia/4.jpg": [
+  3840,
+  1729
+ ],
+ "/media/journey/italy/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/italy/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/italy/3.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/japan/1.jpg": [
+  3840,
+  3095
+ ],
+ "/media/journey/japan/2.jpg": [
+  3808,
+  3840
+ ],
+ "/media/journey/japan/3.jpg": [
+  3723,
+  3840
+ ],
+ "/media/journey/japan/4.jpg": [
+  3792,
+  3840
+ ],
+ "/media/journey/japan/5.jpg": [
+  3723,
+  3840
+ ],
+ "/media/journey/kuwait/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/kuwait/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/malaysia/1.jpg": [
+  3840,
+  1532
+ ],
+ "/media/journey/malaysia/2.jpg": [
+  3840,
+  1739
+ ],
+ "/media/journey/malaysia/3.jpg": [
+  2199,
+  3840
+ ],
+ "/media/journey/malaysia/4.jpg": [
+  2199,
+  3840
+ ],
+ "/media/journey/malaysia/5.jpg": [
+  2199,
+  3840
+ ],
+ "/media/journey/mongolia/1.jpg": [
+  3840,
+  1766
+ ],
+ "/media/journey/mongolia/2.jpg": [
+  3019,
+  3840
+ ],
+ "/media/journey/mongolia/3.jpg": [
+  3840,
+  2713
+ ],
+ "/media/journey/mongolia/4.jpg": [
+  2959,
+  3840
+ ],
+ "/media/journey/mongolia/5.jpg": [
+  3577,
+  3840
+ ],
+ "/media/journey/mongolia/6.jpg": [
+  3840,
+  3497
+ ],
+ "/media/journey/mongolia/7.jpg": [
+  3840,
+  1885
+ ],
+ "/media/journey/qatar/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/qatar/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/romania/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/romania/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/saudi-arabia/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/saudi-arabia/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/serbia/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/serbia/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/singapore/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/singapore/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/singapore/3.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/slovakia/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/slovakia/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/slovenia/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/slovenia/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/south-korea/1.jpg": [
+  3379,
+  3840
+ ],
+ "/media/journey/south-korea/2.jpg": [
+  3364,
+  3840
+ ],
+ "/media/journey/south-korea/3.jpg": [
+  3427,
+  3840
+ ],
+ "/media/journey/south-korea/4.jpg": [
+  2976,
+  3840
+ ],
+ "/media/journey/south-korea/5.jpg": [
+  3840,
+  1484
+ ],
+ "/media/journey/sri-lanka/1.jpg": [
+  3840,
+  1835
+ ],
+ "/media/journey/sri-lanka/2.jpg": [
+  3840,
+  1729
+ ],
+ "/media/journey/sri-lanka/3.jpg": [
+  3840,
+  2244
+ ],
+ "/media/journey/sri-lanka/4.jpg": [
+  1892,
+  3840
+ ],
+ "/media/journey/switzerland/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/switzerland/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/taiwan/1.jpg": [
+  3840,
+  1531
+ ],
+ "/media/journey/taiwan/2.jpg": [
+  3840,
+  2359
+ ],
+ "/media/journey/taiwan/3.jpg": [
+  2729,
+  3840
+ ],
+ "/media/journey/thailand/1.jpg": [
+  3840,
+  2659
+ ],
+ "/media/journey/thailand/2.jpg": [
+  3840,
+  2469
+ ],
+ "/media/journey/turkey/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/turkey/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/united-arab-emirates/1.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/united-arab-emirates/2.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/united-arab-emirates/3.jpg": [
+  3840,
+  2160
+ ],
+ "/media/journey/vietnam/1.jpg": [
+  3840,
+  1714
+ ],
+ "/media/journey/vietnam/2.jpg": [
+  3840,
+  2192
+ ],
+ "/media/journey/vietnam/3.jpg": [
+  2422,
+  3840
+ ],
+ "/media/story/alps.jpg": [
+  2529,
+  3840
+ ],
+ "/media/story/arms.jpg": [
+  2930,
+  3840
+ ],
+ "/media/story/bamboo.jpg": [
+  3840,
+  2954
+ ],
+ "/media/story/bhagira-raft.jpg": [
+  3110,
+  3840
+ ],
+ "/media/story/bicycle.jpg": [
+  3840,
+  2880
+ ],
+ "/media/story/broke.jpg": [
+  2199,
+  3840
+ ],
+ "/media/story/comeback.jpg": [
+  3840,
+  2160
+ ],
+ "/media/story/dock.jpg": [
+  3840,
+  2880
+ ],
+ "/media/story/father.jpg": [
+  3840,
+  3253
+ ],
+ "/media/story/motorbike.jpg": [
+  3840,
+  2403
+ ],
+ "/media/story/portrait.jpg": [
+  3840,
+  2426
+ ],
+ "/media/story/riding.jpg": [
+  3840,
+  3833
+ ],
+ "/media/story/side.jpg": [
+  3840,
+  2132
+ ],
+ "/media/story/snow.jpg": [
+  2880,
+  3840
+ ],
+ "/media/story/tent-dog.jpg": [
+  2859,
+  3840
+ ],
+ "/media/story/tired.jpg": [
+  2208,
+  3840
+ ],
+ "/media/story/eiffel.jpg": [
+  3840,
+  2905
+ ],
+ "/media/journey/india/12.jpg": [
+  2650,
+  3840
+ ],
+ "/media/journey/mongolia/8.jpg": [
+  2583,
+  3840
+ ],
+ "/media/journey/south-korea/6.jpg": [
+  2934,
+  3840
+ ],
+ "/media/story/cooking.jpg": [
+  2676,
+  3840
+ ],
+ "/media/journey/india/13.jpg": [
+  3840,
+  2557
+ ]
+}

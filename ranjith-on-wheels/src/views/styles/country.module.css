@@ -1,0 +1,32 @@
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 7vw; padding: var(--space) var(--gutter); }
+.story[data-facts="false"] { grid-template-columns: minmax(0, 1fr); }
+.km { font-family: var(--display); font-size: clamp(76px, 12.4vw, 240px); line-height: 0.88; letter-spacing: -0.05em; }
+.km span { display: block; margin-top: 14px; font-size: var(--t-sub); line-height: 1.2; letter-spacing: 0; }
+.facts ol { margin-top: 36px; }
+.facts li { padding: 11px 0; border-top: 1px solid var(--line); }
+.text { font-size: var(--t-lede); line-height: 1.42; }
+.text p { max-width: 34em; }
+.text p + p { margin-top: 1em; }
+.story[data-facts="false"] .text p:first-child { max-width: 20em; font-family: var(--display); font-size: clamp(28px, 3.5vw, 64px); line-height: 1.16; letter-spacing: -0.01em; }
+.text .source { font-size: 16px; color: var(--ink-soft); }
+
+.gallery { display: flex; flex-wrap: wrap; gap: 12px; }
+.gallery > div { flex: var(--ratio) 1 calc(var(--ratio) * 30vw); }
+.gallery img { width: 100%; height: auto; }
+
+.onward { position: relative; display: block; height: 84svh; overflow: hidden; }
+.onward img { object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.onward:hover img { transform: scale(1.03); }
+.onward span { position: absolute; left: 0; bottom: 0; padding: 26px 44px 30px var(--gutter); background: var(--obsidian); font-size: var(--t-lede); }
+.onward strong { display: block; margin-top: 6px; font-family: var(--display); font-size: var(--t-hero); font-weight: 400; line-height: 1; letter-spacing: -0.02em; color: var(--gold); }
+.onward:focus-visible { outline-offset: -6px; }
+.next p { display: flex; flex-wrap: wrap; gap: 6px 36px; padding: 26px var(--gutter) 0; }
+@media (max-width: 860px) {
+  .story { grid-template-columns: minmax(0, 1fr); }
+  .km { font-size: 24vw; }
+  .gallery > div { flex: 1 1 100%; }
+  .onward { height: 68svh; }
+  .onward span { right: 0; }
+}
+:global(html:lang(te)) .onward strong { line-height: 1.25; letter-spacing: 0; }
+:global(html:lang(te)) .story[data-facts="false"] .text p:first-child { font-size: clamp(24px, 2.8vw, 50px); line-height: 1.4; letter-spacing: 0; max-width: 24em; }

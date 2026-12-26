@@ -1,419 +1,529 @@
-export type JourneyChapter =
-  | "india"
-  | "southeast-asia"
-  | "east-asia"
-  | "australia"
-  | "europe";
+// The countries, in the order he rode them. Each `story` is newly written from
+// one of two sources, named in `source` and never linked: his own account of his
+// life (manuscript pages, noted beside it) or his own videos (month). Nothing is invented; a detail with
+// no source is left out.
+//
+// OWNER: by his own count there are 36 countries. These are the 34 we can name.
 
-// CLAUDE.md §8: credits belong in a collapsible drawer at the foot of the
-// page, never the headline. `pages` is only ever set when directly verified
-// against the manuscript text (a page range confirmed by searching that
-// page's actual text, not inferred) — left unset rather than guessed.
-export type CountrySource = {
-  label: string;
-  pages?: string;
-  url?: string;
-  accessed?: string;
-};
+export type Region = "india" | "southeast-asia" | "east-asia" | "australia" | "europe" | "gulf";
 
-// One image, wherever it is used. The path is resolved against /public at
-// build time (lib/media.ts): a path that has no file behind it renders nothing
-// rather than a broken image, so listing a photograph here before the file
-// arrives is harmless — and replacing a terrain cover with a real photograph
-// is one data change, never a component change.
-export type MediaImage = {
-  src: string;
+export const regions: { id: Region; name: string }[] = [
+  { id: "india", name: "Home" },
+  { id: "southeast-asia", name: "South and Southeast Asia" },
+  { id: "east-asia", name: "East Asia" },
+  { id: "australia", name: "Australia" },
+  { id: "europe", name: "Europe" },
+  { id: "gulf", name: "Turkey and the Gulf" },
+];
+
+export type Photo = {
   alt: string;
-  credit?: string;
+  // CSS object-position for the point that must survive any crop.
+  focus?: string;
 };
 
-export type JourneyCountry = {
-  order: number;
+export type Country = {
   slug: string;
   name: string;
-  iso3: string;
-  displayAnchor: [longitude: number, latitude: number];
-  chapter: JourneyChapter;
-  featured: boolean;
-  // The country's media object (CLAUDE.md §0 decision #21). Everything but
-  // `coverImage`/`coverAlt` is optional; components read it only through
-  // lib/media.ts, never by path.
-  //   coverImage — the card / social-share image, and the hero's default
-  //   heroImage  — the full-screen chapter hero, when it differs from the cover
-  //   gallery    — documentary photographs; each becomes a Page 10 film frame
-  //   signatureImage — the real photograph for Page 11, replacing the illustration
-  //   videoUrl   — the original video or post, linked from the chapter
-  coverImage: string;
-  coverAlt: string;
-  heroImage?: MediaImage;
-  signatureImage?: MediaImage;
-  // Optional, and displayed exactly as supplied — never parsed, never guessed.
-  // OWNER: no verified crossing or departure dates yet; leave unset until then.
-  arrivalDate?: string;
-  departureDate?: string;
-  // CLAUDE.md §14.6: the manuscript has no Europe-leg content (France
-  // through Slovakia) — left unset rather than invented. Consumers must
-  // handle its absence instead of rendering a placeholder string.
-  summary?: string;
-  lesson?: string;
-  whoHelped?: string;
-  kindnessStory?: string;
-  challengeStory?: string;
-  videoUrl?: string;
-  source?: CountrySource;
-  gallery: MediaImage[];
+  region: Region;
+  headline: string;
+  story: string[];
+  km?: number;
+  via?: string[];
+  source: string;
+  // Files are /media/journey/<slug>/1.jpg, 2.jpg … in this order; 1 is the cover.
+  photos: [Photo, ...Photo[]];
 };
 
-const THE_INDIAN_CYCLIST = "The Indian Cyclist — A Journey for Generations";
+export const photoSrc = (slug: string, index: number) => `/media/journey/${slug}/${index + 1}.jpg`;
 
-export const journeyCountries: JourneyCountry[] = [
+export const countries: Country[] = [
   {
-    order: 1,
     slug: "india",
     name: "India",
-    iso3: "IND",
-    displayAnchor: [78.9629, 20.5937],
-    chapter: "india",
-    featured: false,
-    coverImage: "/media/journey/india/cover.jpg",
-    coverAlt: "Ranjith sitting on a rock at the base of Nohkalikai Falls in Meghalaya, India",
-    summary:
-      "The first leg covered 15,000 kilometres across Tamil Nadu, Karnataka and beyond — an oil massage and waterfall bath near the Hogenakkal Falls, the tragic legend behind Meghalaya's Nohkalikai Falls, then north through Ladakh and Pangong Tso before the first border.",
-    // OWNER: no verified "who helped" moment found in the manuscript for
-    // India yet — left unset rather than invented.
-    source: { label: THE_INDIAN_CYCLIST, pages: "pp. 74–82" },
-    gallery: [],
+    region: "india",
+    headline: "15,000 kilometres before the first border.",
+    km: 15000,
+    via: ["Hyderabad", "Kanyakumari", "Kochi", "Ladakh", "Amritsar", "Mumbai", "Howrah", "Shillong"],
+    story: [
+      "He learned to be a cyclist at home. First south to Kanyakumari and back up the coast through Goa, then north over the high passes to Ladakh, then east to the China border with his dog Bhagira in the basket.",
+      "He crossed a river in a round basket boat with the bicycle on board, was given an oil massage and a bath under the falls at Hogenakkal, and ate in the gurdwaras of Punjab, where volunteers clean the shoes of every guest.",
+      "Of every road he has ridden since, he still puts the one from Manali to Leh among the wonders of the world.",
+    ],
+    source: "His own account", // manuscript pp. 55–83
+    photos: [
+      { alt: "Ranjith astride his loaded bicycle on a mountain road, clouds caught on the cliffs behind him", focus: "42% 50%" },
+      { alt: "Silhouette of Ranjith lifting his bicycle overhead at sunset beside the water" },
+      { alt: "Ranjith beside the blue water of Pangong Lake in Ladakh" },
+      { alt: "Ranjith standing arm in arm with a line of villagers in a poplar grove in Ladakh" },
+      { alt: "Ranjith and his bicycle in a round basket boat" },
+      { alt: "Ranjith lifting his bicycle overhead in front of the painted sign at Khardung La" },
+      { alt: "Ranjith on his loaded bicycle, his dog Bhagira resting in the basket behind him" },
+      { alt: "Ranjith paddling a red kayak as the sun goes down" },
+      { alt: "Ranjith standing in a pool beneath a waterfall" },
+      { alt: "Ranjith and his bicycle among prayer flags in the mountains" },
+      { alt: "Ranjith with his arms wide at the sign that welcomes travellers to Khardung La" },
+      { alt: "Ranjith with his bicycle at the edge of the water" },
+      { alt: "Ranjith smiling down at a small turtle in his gloved hands" },
+    ],
   },
   {
-    order: 2,
     slug: "sri-lanka",
     name: "Sri Lanka",
-    iso3: "LKA",
-    displayAnchor: [80.7718, 7.8731],
-    chapter: "southeast-asia",
-    featured: true,
-    coverImage: "/media/journey/sri-lanka/cover.jpg",
-    coverAlt: "A cartographic view of Sri Lanka, standing in until a journey photograph is sourced",
-    summary: "The elephant escape.",
-    // OWNER: only the one-line teaser above is sourced so far — the
-    // challenge/who-helped/lesson beats for the six-beat story treatment
-    // are not yet in the manuscript excerpt. Left unset rather than invented.
-    gallery: [],
+    region: "southeast-asia",
+    headline: "The elephants came out of the trees.",
+    km: 2700,
+    via: ["Colombo", "Galle", "Hambantota", "Ella", "Anuradhapura", "Vavuniya"],
+    story: [
+      "He was drinking water at the roadside when the forest began to crash. Elephants, several of them, came onto the road and people ran. He picked up the bicycle, took a steep side trail and stayed behind a row of big trees until they had passed.",
+      "A local friend also brought him to the Veddha, the island’s forest people, who receive outsiders only when someone they trust makes the introduction.",
+      "He climbed Sigiriya with the bicycle parked far below. He dedicated this ride to Ratan Tata.",
+    ],
+    source: "His own account", // manuscript pp. 67–68 and 84–87
+    photos: [
+      { alt: "Ranjith on the path to Sigiriya, the great rock rising behind him", focus: "47% 50%" },
+      { alt: "Ranjith and his bicycle on a bridge in front of a waterfall" },
+      { alt: "Ranjith sitting on the steps between the giant stone lion’s paws at Sigiriya" },
+      { alt: "Ranjith standing in front of a white waterfall" },
+    ],
   },
   {
-    order: 3,
     slug: "vietnam",
     name: "Vietnam",
-    iso3: "VNM",
-    displayAnchor: [108.2772, 14.0583],
-    chapter: "southeast-asia",
-    featured: false,
-    coverImage: "/media/journey/vietnam/cover.jpg",
-    coverAlt: "Aerial view of terraced rice paddies cultivated on standing water in Vietnam",
-    summary:
-      "Vietnam brought Ranjith's first real culture shock of the journey — different gods, greetings, currency and cuisine — but also an unmistakable warmth from strangers who offered food and stories with no expectations. Two days at Tam Coc, where farmers cultivate rice on standing water, and a crawl through the Cu Chi Tunnels near Ho Chi Minh City closed out the chapter.",
-    source: { label: THE_INDIAN_CYCLIST, pages: "pp. 87–92" },
-    gallery: [],
+    region: "southeast-asia",
+    headline: "Everything was different except the kindness.",
+    km: 1800,
+    via: ["Hanoi", "Ninh Binh", "Ha Long Bay", "Da Nang", "Ho Chi Minh City"],
+    story: [
+      "Different gods, different greetings, different money, different food. Vietnam was the first real culture shock of his life on the road, and people he could not speak to kept feeding him.",
+      "At Tam Coc he watched farmers tend rice from boats, in fields of standing water. He stayed two days, just looking.",
+      "He ended underground, crawling through the Cu Chi tunnels outside Ho Chi Minh City.",
+    ],
+    source: "His own account", // manuscript pp. 88–93
+    photos: [
+      { alt: "Ranjith with his bicycle on an empty road beneath green limestone hills", focus: "45% 60%" },
+      { alt: "A small boat on a river running between bright yellow rice fields" },
+      { alt: "Ranjith in a life jacket on a rowing boat among limestone cliffs" },
+    ],
   },
   {
-    order: 4,
     slug: "cambodia",
     name: "Cambodia",
-    iso3: "KHM",
-    displayAnchor: [104.991, 12.5657],
-    chapter: "southeast-asia",
-    featured: false,
-    coverImage: "/media/journey/cambodia/cover.jpg",
-    coverAlt:
-      "Ranjith and a fellow cyclist with their loaded touring bicycles, surrounded by local children, outside a temple in Cambodia",
-    summary:
-      "Buddhism shaped daily life at every turn — temple chants echoing through small villages, children sent to monasteries to learn discipline and meditation. Angkor Wat, a Hindu temple to Vishnu that later became Buddhist with a hidden shrine to Shiva inside, was the chapter's centrepiece.",
-    // OWNER: this photograph was pulled from the manuscript PDF (p. 97) at
-    // your request — please confirm the rider beside Ranjith and the temple
-    // location, and that this image is cleared to publish on the website
-    // (the manuscript's licensing may only cover the book itself).
-    source: { label: THE_INDIAN_CYCLIST, pages: "pp. 93–96" },
-    gallery: [],
+    region: "southeast-asia",
+    headline: "The Ramayana, carved in stone.",
+    km: 1000,
+    via: ["Phnom Penh", "Siem Reap"],
+    story: [
+      "Chants carried through the villages at every hour, and young boys studied as monks.",
+      "At Angkor Wat he found the epic he had grown up with, told from beginning to end along the temple walls: battles, gods and moments of grace, cut by hand, thousands of kilometres from home.",
+    ],
+    source: "His own account", // manuscript pp. 94–97
+    photos: [
+      { alt: "Ranjith and a fellow cyclist with loaded bicycles, surrounded by children outside a temple" },
+      { alt: "Ranjith standing before the stone towers of an Angkor temple" },
+    ],
   },
   {
-    order: 5,
     slug: "thailand",
     name: "Thailand",
-    iso3: "THA",
-    displayAnchor: [100.9925, 15.87],
-    chapter: "southeast-asia",
-    featured: true,
-    coverImage: "/media/journey/thailand/cover.jpg",
-    coverAlt: "A cartographic view of Thailand, standing in until a journey photograph is sourced",
-    summary: "When only Rs 150 remained.",
-    // OWNER: only the one-line teaser above is sourced so far — see the
-    // matching note on Sri Lanka above.
-    gallery: [],
+    region: "southeast-asia",
+    headline: "₹150 left in the bank.",
+    km: 2200,
+    via: ["Bangkok", "Songkhla", "Betong"],
+    story: [
+      "On the way to Thailand he checked his bank account and found 150 rupees. He did not turn round. Friends sent a little, then strangers did, and people he had never met bought him meals.",
+      "He found Ganesha worshipped beside the Buddha, ate omelettes made with flowers, and left by small boat in a storm that soaked everything he owned.",
+    ],
+    source: "His own account", // manuscript pp. 98–101 and 140–141
+    photos: [
+      { alt: "Ranjith with two friends and his loaded bicycle outside a bicycle shop" },
+      { alt: "Ranjith with two local people beside a farm vehicle under palm trees" },
+    ],
   },
   {
-    order: 6,
     slug: "malaysia",
     name: "Malaysia",
-    iso3: "MYS",
-    displayAnchor: [101.9758, 4.2105],
-    chapter: "southeast-asia",
-    featured: false,
-    coverImage: "/media/journey/malaysia/cover.jpg",
-    coverAlt: "Ranjith riding a loaded touring bicycle with arms outstretched down a farm track in Malaysia",
-    summary:
-      "1,500 kilometres through tiger and elephant reserve zones, tasting durian, mangosteen and snake fruit along the way. The hospitality of both ethnic Malaysians and Malaysian Tamilians left a lasting impression, and the air quality made for some of the most refreshing riding of the whole journey.",
-    source: { label: THE_INDIAN_CYCLIST, pages: "pp. 101–104" },
-    gallery: [],
+    region: "southeast-asia",
+    headline: "Tamil spoken under the palm trees.",
+    km: 1500,
+    via: ["Gerik", "Ipoh", "Kuala Lumpur", "Seremban", "Johor Bahru"],
+    story: [
+      "The back roads ran quietly through tiger and elephant reserves, then through palm plantations that filled the horizon.",
+      "He had not expected to hear Tamil. Families whose great-grandparents had crossed the sea still cooked the food of the south, and for an evening at a time he was nearly home.",
+      "He remembers the clean air, and the durian.",
+    ],
+    source: "His own account", // manuscript pp. 102–105
+    photos: [
+      { alt: "Ranjith riding away down a straight farm track with his arms stretched wide under a huge sky", focus: "52% 60%" },
+      { alt: "His bicycle resting against a guardrail beside a forest road" },
+      { alt: "Ranjith resting in the shade beside a green lake" },
+      { alt: "The road ahead over his handlebars, green mountains in the distance" },
+      { alt: "Ranjith on his loaded bicycle in the evening sun" },
+    ],
   },
   {
-    order: 7,
     slug: "singapore",
     name: "Singapore",
-    iso3: "SGP",
-    displayAnchor: [103.8198, 1.3521],
-    chapter: "southeast-asia",
-    featured: false,
-    coverImage: "/media/journey/singapore/cover.jpg",
-    coverAlt: "A cartographic view of Singapore, standing in until a journey photograph is sourced",
-    summary:
-      "A 200-kilometre ride through a country that blends cutting-edge technology with deep respect for people and environment — a metro system engineered through artificial waterfalls, and a waste-management culture that left Ranjith genuinely impressed.",
-    source: { label: THE_INDIAN_CYCLIST, pages: "pp. 105–109" },
-    gallery: [],
+    region: "southeast-asia",
+    headline: "A city that wastes nothing.",
+    km: 200,
+    via: ["Johor Bahru", "Singapore"],
+    story: [
+      "It was the shortest ride of the journey and one of the most useful. For a man carrying a message about pollution, a country that sorts, recycles and cleans up after itself was a lesson he could show people.",
+      "The Telugu community came out at night to honour him with a shawl and a certificate.",
+    ],
+    source: "His own account and videos", // manuscript pp. 106–109
+    photos: [
+      { alt: "Ranjith laughing on the Singapore waterfront, the towers of the city across the bay" },
+      { alt: "Ranjith on his bicycle in a yellow helmet near the Singapore crossing" },
+      { alt: "Ranjith wearing a shawl among a cheering crowd holding the Indian flag at night" },
+    ],
   },
   {
-    order: 8,
     slug: "indonesia",
     name: "Indonesia",
-    iso3: "IDN",
-    displayAnchor: [113.9213, -0.7893],
-    chapter: "southeast-asia",
-    featured: false,
-    coverImage: "/media/journey/indonesia/cover.jpg",
-    coverAlt: "Aerial view of a cliff and turquoise cove on Nusa Penida island, Indonesia",
-    summary:
-      "2,100 kilometres that began with a 32-hour, signal-free ferry from Singapore — a rare, reflective break from the digital world. Roads named after Lord Rama and Ganesha shrines across Bali revealed an unexpected thread of Hindu mythology, alongside terraced rice fields and the volcanic risk of the Pacific Ring of Fire.",
-    source: { label: THE_INDIAN_CYCLIST, pages: "pp. 109–112" },
-    gallery: [],
+    region: "southeast-asia",
+    headline: "Thirty-two hours without a signal.",
+    km: 2100,
+    via: ["Bintan", "Surabaya", "Bali", "Nusa Penida", "Lombok"],
+    story: [
+      "The ferry from Singapore took 32 hours, with no signal at all. He sat with the sea and his own thoughts.",
+      "Then came roads named after Rama and shrines to Ganesha. In a gas mask, he climbed to the crater of Ijen, where a turquoise lake of acid lies under drifting smoke and miners carry sulphur out on their shoulders.",
+    ],
+    source: "His own account", // manuscript pp. 110–113 and 145
+    photos: [
+      { alt: "Ranjith with arms outstretched on the rim of Ijen crater above its turquoise lake", focus: "44% 60%" },
+      { alt: "Ranjith in a gas mask on the yellow sulphur slopes of the crater" },
+      { alt: "Ranjith and a Balinese dancer in gold costume, palms pressed together in greeting" },
+      { alt: "The last light of sunset over a rocky shore" },
+    ],
   },
   {
-    order: 9,
     slug: "china",
     name: "China",
-    iso3: "CHN",
-    displayAnchor: [104.1954, 35.8617],
-    chapter: "east-asia",
-    featured: false,
-    coverImage: "/media/journey/china/cover.jpg",
-    coverAlt: "Ranjith and two fellow cyclists in cycling gear and helmets, giving a thumbs up on a tree-lined road in China",
-    summary:
-      "2,000 kilometres beginning in Shanghai, China's most advanced metropolis. What struck Ranjith most wasn't the hyper-modern skyline or the precision mapping technology, but the local hospitality — strangers repeatedly offering food to travellers as a simple gesture of kindness.",
-    // OWNER: this photograph was pulled from the manuscript PDF (p. 116) at
-    // your request — please confirm the two riders beside Ranjith and where
-    // on the route this was taken, and that this image is cleared to
-    // publish on the website (the manuscript's licensing may only cover
-    // the book itself).
-    source: { label: THE_INDIAN_CYCLIST, pages: "pp. 113–116" },
-    gallery: [],
+    region: "east-asia",
+    headline: "Strangers kept handing him food.",
+    km: 2000,
+    via: ["Shanghai", "Hangzhou", "Shaoxing", "Taizhou", "Wenzhou"],
+    story: [
+      "He started beneath the towers of Shanghai with a map so exact it counted down the traffic lights.",
+      "It was not the technology he talked about afterwards. It was a woman at the roadside with a box of fruit, a family who made room for him and his bicycle, and riders who fell in beside him and gave him a thumbs up.",
+    ],
+    source: "His own account", // manuscript pp. 114–117
+    photos: [
+      { alt: "Ranjith between two cyclists giving a thumbs up on a tree-lined road" },
+      { alt: "Ranjith grinning over a handful of grilled skewers at a food stall" },
+      { alt: "Ranjith and his loaded bicycle in a bright living room with a woman and a boy" },
+      { alt: "A woman giving Ranjith a box of fruit at the roadside" },
+    ],
   },
   {
-    order: 10,
     slug: "japan",
     name: "Japan",
-    iso3: "JPN",
-    displayAnchor: [138.2529, 36.2048],
-    chapter: "east-asia",
-    featured: false,
-    coverImage: "/media/journey/japan/cover.jpg",
-    coverAlt: "Ranjith standing with his loaded touring bicycle on a snow-lined road in Japan",
-    summary:
-      "1,200 kilometres through a land of discipline and innovation, starting in Tokyo. Ranjith was moved by the humility of the Japanese people, the punctuality of the Shinkansen bullet trains, and a cherry blossom season that draws whole parks together for hanami.",
-    source: { label: THE_INDIAN_CYCLIST, pages: "pp. 117–120" },
-    gallery: [],
+    region: "east-asia",
+    headline: "He rode into the snow, then into the blossom.",
+    km: 1200,
+    via: ["Tokyo", "Osaka", "Fukuoka"],
+    story: [
+      "From Tokyo he rode west through falling snow, with an Indian flag on the back of the bicycle.",
+      "What moved him was the humility: the care people took with everything, and how much responsibility children were trusted with.",
+      "Then the cherry trees opened, and whole towns came outside to sit beneath them.",
+    ],
+    source: "His own account", // manuscript pp. 118–121
+    photos: [
+      { alt: "Ranjith and his loaded bicycle on a city crossing with snow on the ground" },
+      { alt: "Ranjith looking up among pink cherry blossom" },
+      { alt: "Ranjith with his face turned up to falling snow at night" },
+      { alt: "Ranjith with a smiling motorcyclist he met on the road" },
+      { alt: "The path ahead over his handlebars, a little snow on the grass" },
+    ],
   },
   {
-    order: 11,
     slug: "south-korea",
     name: "South Korea",
-    iso3: "KOR",
-    displayAnchor: [127.7669, 35.9078],
-    chapter: "east-asia",
-    featured: false,
-    coverImage: "/media/journey/south-korea/cover.jpg",
-    coverAlt: "Ranjith standing with his loaded bicycle beneath cherry blossom trees in South Korea",
-    summary:
-      "2,000 kilometres made easy by a traveller-friendly camping culture — clean washrooms and camping zones available almost anywhere — and by locals who repeatedly offered food and conversation on the road.",
-    gallery: [],
+    region: "east-asia",
+    headline: "A country where you can always pitch a tent.",
+    km: 2000,
+    via: ["Busan", "Ulsan", "Seoul", "Daejeon", "Suncheon"],
+    story: [
+      "Clean water, clean washrooms and somewhere safe to camp, almost anywhere he stopped. For a man who lives in a tent there is no better welcome.",
+      "The road up the east coast from Ulsan to Sokcho, with green hills on one side and the sea on the other, is one of the five places he tells everyone to see.",
+    ],
+    source: "His own account", // manuscript pp. 122–125 and 144
+    photos: [
+      { alt: "Ranjith riding with his arms spread wide down an avenue of cherry blossom", focus: "50% 35%" },
+      { alt: "Ranjith with his bicycle on a sea wall, Indian flag flying, waves behind" },
+      { alt: "Ranjith cycling with open arms past a field of red flowers" },
+      { alt: "Ranjith sitting among tall white daisies" },
+      { alt: "Ranjith beside a high-speed train" },
+      { alt: "Ranjith with his arms spread wide" },
+    ],
   },
   {
-    order: 12,
     slug: "taiwan",
     name: "Taiwan",
-    iso3: "TWN",
-    displayAnchor: [120.9605, 23.6978],
-    chapter: "east-asia",
-    featured: false,
-    coverImage: "/media/journey/taiwan/cover.jpg",
-    coverAlt: "Shifen Waterfall in Taiwan, viewed from above with the surrounding forest",
-    summary:
-      "1,000 kilometres across one of the world's most earthquake-prone countries, engineered to withstand it. Semiconductor factories, tropical humidity, and the fireworks that erupt from Taipei 101 every New Year's Eve marked the chapter.",
-    source: { label: THE_INDIAN_CYCLIST, pages: "pp. 125–128" },
-    gallery: [],
+    region: "east-asia",
+    headline: "Built to stand when the ground moves.",
+    km: 1000,
+    via: ["Taipei", "Taichung", "Chiayi", "Kaohsiung", "Taitung", "Hualien"],
+    story: [
+      "He rode right round the island: wet heat, green rice, mountains lost in cloud.",
+      "The earth shakes often here, so the buildings are engineered to ride it out.",
+    ],
+    source: "His own account", // manuscript pp. 126–129
+    photos: [
+      { alt: "A broad waterfall pouring through forest, seen from above" },
+      { alt: "Rice fields running to cloud-covered mountains" },
+      { alt: "Ranjith with two friends in front of a lit bridge at night" },
+    ],
   },
   {
-    order: 13,
     slug: "mongolia",
     name: "Mongolia",
-    iso3: "MNG",
-    displayAnchor: [103.8467, 46.8625],
-    chapter: "east-asia",
-    featured: false,
-    coverImage: "/media/journey/mongolia/cover.jpg",
-    coverAlt: "The view from Ranjith's bicycle along an unpaved steppe road in Mongolia",
-    summary:
-      "Over 2,000 kilometres of vast steppe and unpaved road — paradise for anyone drawn to true wilderness. Traditional dishes like buuz and khuushur, and the fermented mare's milk airag, tied every meal back to Mongolia's nomadic traditions.",
-    source: { label: THE_INDIAN_CYCLIST, pages: "pp. 129–131" },
-    gallery: [],
+    region: "east-asia",
+    headline: "Two thousand kilometres of sky.",
+    km: 2000,
+    via: ["Ulaanbaatar", "Mörön", "Ulaangom", "Khovd", "Altai"],
+    story: [
+      "Most of it had no tarmac. The track split, faded and came back, and he followed it.",
+      "At night he put his tent on the grass, or a family opened the door of their ger. They fed him dumplings and fermented mare’s milk, and the children climbed on the bicycle.",
+      "He sends anyone who loves an empty road to the red cliffs of Bayanzag.",
+    ],
+    source: "His own account", // manuscript pp. 130–135 and 145
+    photos: [
+      { alt: "Ranjith riding across an empty green steppe with his arms stretched wide", focus: "56% 60%" },
+      { alt: "Ranjith sitting on a red dirt track that runs to the horizon, bicycle behind him" },
+      { alt: "Ranjith cooking beside his tent in low evening light on the steppe" },
+      { alt: "Ranjith holding out a bowl to a horse" },
+      { alt: "Ranjith standing with his loaded bicycle under white clouds" },
+      { alt: "His tent and his bicycle, with the Indian flag, beside a fence" },
+      { alt: "A white ger on the open steppe, bicycles beside it" },
+      { alt: "Two wheel ruts running through green fields to the horizon, seen from the saddle" },
+    ],
   },
   {
-    order: 14,
     slug: "australia",
     name: "Australia",
-    iso3: "AUS",
-    displayAnchor: [133.7751, -25.2744],
-    chapter: "australia",
-    featured: true,
-    coverImage: "/media/journey/australia/cover.jpg",
-    coverAlt: "A cartographic view of Australia, standing in until a journey photograph is sourced",
-    summary: "Two rejections, one destination.",
-    // OWNER: only the one-line teaser above is sourced so far — see the
-    // matching note on Sri Lanka above.
-    gallery: [],
+    region: "australia",
+    headline: "Refused twice. Ridden anyway.",
+    km: 3000,
+    via: ["Twelve Apostles", "Melbourne", "Canberra", "Sydney", "Gold Coast", "Brisbane"],
+    story: [
+      "This was the country he had set out for. Australia refused his visa, and then refused it again.",
+      "So he went and earned it. He rode through one country after another until his passport told a different story, more than 10,000 extra kilometres, and in October 2024 the visa came.",
+      "Then he rode from the Great Ocean Road to Brisbane, past kangaroos and along empty dirt roads, and dedicated it to every Indian.",
+    ],
+    source: "His own account and videos", // manuscript pp. 132–139
+    photos: [
+      { alt: "Two loaded bicycles side by side on a long dirt road, seen from above", focus: "50% 45%" },
+      { alt: "Ranjith sitting on the steps of the Sydney Opera House" },
+      { alt: "Ranjith crouching to feed a kangaroo" },
+      { alt: "Ranjith with an Australian family and their dog, which is sitting on his bicycle" },
+      { alt: "Ranjith standing alone on the centre line of an empty road under a low sky" },
+    ],
   },
   {
-    order: 15,
     slug: "france",
     name: "France",
-    iso3: "FRA",
-    displayAnchor: [2.2137, 46.2276],
-    chapter: "europe",
-    featured: false,
-    coverImage: "/media/journey/france/cover.jpg",
-    coverAlt: "A cartographic view of France, standing in until a journey photograph is sourced",
-    // OWNER: the manuscript excerpt available has no Europe-leg content —
-    // France through Slovakia below are missing a summary for the same
-    // reason. Needs owner-supplied copy or a fuller manuscript excerpt.
-    gallery: [],
+    region: "europe",
+    headline: "Asleep beside the river.",
+    story: ["The road to England opened in the summer of 2025 with heat hard enough to stop him in the shade, and nights in a tent on the riverbank."],
+    source: "His own videos, summer 2025",
+    photos: [{ alt: "Ranjith smiling in the doorway of his tent on a green campsite" }, { alt: "Ranjith in his helmet in a French town square" }],
   },
   {
-    order: 16,
     slug: "switzerland",
     name: "Switzerland",
-    iso3: "CHE",
-    displayAnchor: [8.2275, 46.8182],
-    chapter: "europe",
-    featured: false,
-    coverImage: "/media/journey/switzerland/cover.jpg",
-    coverAlt: "A cartographic view of Switzerland, standing in until a journey photograph is sourced",
-    gallery: [],
+    region: "europe",
+    headline: "Onions chopped, dinner for everyone.",
+    story: ["Telugu students took him in, showed him their city and cooked with him. A few days later he rode out of Switzerland and into Germany in a single day."],
+    source: "His own videos, summer 2025",
+    photos: [{ alt: "Ranjith sitting in his open tent in the morning sun" }, { alt: "Ranjith cooking with two friends in a kitchen" }],
   },
   {
-    order: 17,
     slug: "germany",
     name: "Germany",
-    iso3: "DEU",
-    displayAnchor: [10.4515, 51.1657],
-    chapter: "europe",
-    featured: false,
-    coverImage: "/media/journey/germany/cover.jpg",
-    coverAlt: "A cartographic view of Germany, standing in until a journey photograph is sourced",
-    gallery: [],
+    region: "europe",
+    headline: "Rain, forest and a Ganesha festival.",
+    story: [
+      "He rode alone through the forest and was soaked to the skin. He dried out in his tent and carried on.",
+      "In the middle of it he met a Sri Lankan community celebrating Ganesh Chaturthi, and was a guest at a festival from home.",
+    ],
+    source: "His own videos, September 2025",
+    photos: [
+      { alt: "Ranjith pointing out over a German lake under evening cloud" },
+      { alt: "Ranjith in an orange and blue jacket inside his tent" },
+      { alt: "Orange pumpkins piled on a roadside farm stall" },
+    ],
   },
   {
-    order: 18,
     slug: "austria",
     name: "Austria",
-    iso3: "AUT",
-    displayAnchor: [14.5501, 47.5162],
-    chapter: "europe",
-    featured: false,
-    coverImage: "/media/journey/austria/cover.jpg",
-    coverAlt: "A cartographic view of Austria, standing in until a journey photograph is sourced",
-    gallery: [],
+    region: "europe",
+    headline: "The mountain he thought he could not climb.",
+    story: [
+      "The Alps were the hardest climbing of the ride so far. Nights were cold and thin on sleep, and four days of filming were lost for good. The memory is all that is left of them.",
+      "A year later he came back, 90 kilometres in a day from Bratislava to Vienna.",
+    ],
+    source: "His own videos, September 2025 and September 2026",
+    photos: [{ alt: "Ranjith in front of green Alpine meadows and grey peaks" }, { alt: "Ranjith in a red and white woollen hat in his tent at night" }],
   },
   {
-    order: 19,
     slug: "italy",
     name: "Italy",
-    iso3: "ITA",
-    displayAnchor: [12.5674, 41.8719],
-    chapter: "europe",
-    featured: false,
-    coverImage: "/media/journey/italy/cover.jpg",
-    coverAlt: "A cartographic view of Italy, standing in until a journey photograph is sourced",
-    gallery: [],
+    region: "europe",
+    headline: "Where it all went wrong, and where he began again.",
+    story: [
+      "In September 2025 an injury stopped him near Trieste. He lay in his tent at a campsite for seven days, in pain he later called unbearable. Then he had to give in: home to India, and surgery.",
+      "The following August he flew back to the bicycle he had left behind, washed it, fitted a new saddle and rode the same road to the same campsite. This time he kept going.",
+    ],
+    source: "His own videos, September 2025 and August 2026",
+    photos: [
+      { alt: "Ranjith in front of coloured houses near Venice" },
+      { alt: "Ranjith laughing in his helmet, back on the bicycle" },
+      { alt: "Ranjith on a sunlit Italian street" },
+    ],
   },
   {
-    order: 20,
     slug: "slovenia",
     name: "Slovenia",
-    iso3: "SVN",
-    displayAnchor: [14.9955, 46.1512],
-    chapter: "europe",
-    featured: false,
-    coverImage: "/media/journey/slovenia/cover.jpg",
-    coverAlt: "A cartographic view of Slovenia, standing in until a journey photograph is sourced",
-    gallery: [],
+    region: "europe",
+    headline: "A locket, in the rain.",
+    story: ["It rained from Trieste onward, almost all day. A woman he had never met stopped him, fastened a small locket around his neck and sent him on. He wore it to that night’s campsite."],
+    source: "His own videos, August 2026",
+    photos: [{ alt: "A woman fastening a locket around Ranjith’s neck on a wet street", focus: "62% 40%" }, { alt: "Ranjith riding a sunny road beside a stone wall" }],
   },
   {
-    order: 21,
     slug: "croatia",
     name: "Croatia",
-    iso3: "HRV",
-    displayAnchor: [15.2, 45.1],
-    chapter: "europe",
-    featured: false,
-    coverImage: "/media/journey/croatia/cover.jpg",
-    coverAlt: "A cartographic view of Croatia, standing in until a journey photograph is sourced",
-    gallery: [],
+    region: "europe",
+    headline: "Zagreb, with someone from home.",
+    story: ["He kept meeting Indians at work a long way from home. One Telugu host gave him a place to stay, and the two of them walked the capital together: St. Mark’s Church, the funicular, the old tunnel under the hill."],
+    source: "His own videos, August 2026",
+    photos: [{ alt: "Ranjith and a friend walking through a leafy square in Zagreb" }, { alt: "A smiling friend on a sunny Croatian street" }],
   },
   {
-    order: 22,
     slug: "hungary",
     name: "Hungary",
-    iso3: "HUN",
-    displayAnchor: [19.5033, 47.1625],
-    chapter: "europe",
-    featured: false,
-    coverImage: "/media/journey/hungary/cover.jpg",
-    coverAlt: "A cartographic view of Hungary, standing in until a journey photograph is sourced",
-    gallery: [],
+    region: "europe",
+    headline: "One coffee, a whole table of friends.",
+    story: ["He stopped for a coffee just past the border and could not get away. The older men at the next table had questions, and then jokes. He still rode 87 kilometres that day and put his tent up beside Lake Balaton."],
+    source: "His own videos, September 2026",
+    photos: [{ alt: "Ranjith laughing at a café table in Hungary with an older man beside him", focus: "48% 40%" }, { alt: "Ranjith waving from inside his tent" }],
   },
   {
-    order: 23,
     slug: "slovakia",
     name: "Slovakia",
-    iso3: "SVK",
-    displayAnchor: [19.699, 48.669],
-    chapter: "europe",
-    featured: false,
-    coverImage: "/media/journey/slovakia/cover.jpg",
-    coverAlt: "A cartographic view of Slovakia, standing in until a journey photograph is sourced",
-    gallery: [],
+    region: "europe",
+    headline: "Ninety cold kilometres to Bratislava.",
+    story: ["Steady rain, not much food and less energy. Then the lights of the city."],
+    source: "His own videos, September 2026",
+    photos: [{ alt: "Ranjith riding a path between fields under a grey sky" }, { alt: "Ranjith talking with a cyclist in a red vest beside the water" }],
   },
   {
-    order: 24,
     slug: "czech-republic",
     name: "Czech Republic",
-    iso3: "CZE",
-    displayAnchor: [15.473, 49.8175],
-    chapter: "europe",
-    featured: false,
-    coverImage: "/media/journey/czech-republic/cover.jpg",
-    coverAlt: "A cartographic view of the Czech Republic, standing in until a journey photograph is sourced",
-    // OWNER: confirmed only from a public vlog announcing country #24 — no
-    // manuscript content, no city, no arrival date. Owner confirmed on
-    // 2026-09-23 that 24 countries (Czech Republic being the 24th) is
-    // correct; everything else here is left unset rather than guessed.
-    gallery: [],
+    region: "europe",
+    headline: "Still riding at 67.",
+    story: ["He broke camp early and crossed the border. The best company of those days was a cyclist of 67 who has no plans to stop. He spent that night with a Telugu family."],
+    source: "His own videos, September 2026",
+    photos: [{ alt: "Ranjith resting by his bicycle in the sun at a roadside" }, { alt: "Ranjith eating breakfast in his tent" }],
+  },
+  {
+    slug: "romania",
+    name: "Romania",
+    region: "europe",
+    headline: "Sent on his way with a cricket ball.",
+    story: ["Long single-lane roads led past strawberry and raspberry farms into Timișoara. The Indians who live there gave him a cricket ball and a Romanian Cricket Club shirt."],
+    source: "His own videos, October 2026",
+    photos: [{ alt: "Ranjith on an open road between dry fields, holding something small in his hand" }, { alt: "Ranjith waving in the low morning sun" }],
+  },
+  {
+    slug: "serbia",
+    name: "Serbia",
+    region: "europe",
+    headline: "One minute at the border, one night with friends.",
+    story: ["The stamp took a minute. Then a shepherd with his flock and two dogs, and later a truck with two Punjabi men in it who would not hear of him sleeping outside."],
+    source: "His own videos, October 2026",
+    photos: [{ alt: "Ranjith holding up his passport at the Serbian border", focus: "50% 40%" }, { alt: "Ranjith in golden evening light beside tall grass" }],
+  },
+  {
+    slug: "bulgaria",
+    name: "Bulgaria",
+    region: "europe",
+    headline: "Snakes on the road, a sandwich from strangers.",
+    story: ["Two strangers gave him lunch. Several snakes were lying on the warm tarmac. There was one hard climb, about 100 kilometres in all, and then it was dark and he put up the tent."],
+    source: "His own videos, October 2026",
+    photos: [{ alt: "Ranjith laughing with a man in an orange shirt at the roadside", focus: "60% 40%" }, { alt: "A woman with bright red hair smiling in her garden" }],
+  },
+  {
+    slug: "greece",
+    name: "Greece",
+    region: "europe",
+    headline: "Three tents in a cotton field.",
+    story: ["Broken spokes, mud and tired legs, but two other riders for company. They made it to Greece together, hid their tents in a cotton field and cooked dinner between them."],
+    source: "His own videos, October 2026",
+    photos: [{ alt: "Ranjith outside his tent in a misty field at dawn" }, { alt: "Ranjith pushing uphill in his cycling helmet" }],
+  },
+  {
+    slug: "turkey",
+    name: "Turkey",
+    region: "gulf",
+    headline: "The bicycle shop that fixed more than the bicycle.",
+    story: ["His first stop was a repair shop. The owner mended the bicycle for very little and moved the saddle until, after all those kilometres, it finally fitted him. That night there was soup, and heavy rain on the tent."],
+    source: "His own videos, November 2026",
+    photos: [{ alt: "A young man smiling behind the counter of a crowded bicycle shop", focus: "60% 35%" }, { alt: "A fellow rider laughing over lunch at a café" }],
+  },
+  {
+    slug: "kuwait",
+    name: "Kuwait",
+    region: "gulf",
+    headline: "Dinner, delivered to the tent.",
+    story: ["Fifty kilometres of desert and oil fields. Strangers gave him water, and families drove out to his tent with food. He stayed up late to photograph the stars."],
+    source: "His own videos, November 2026",
+    photos: [{ alt: "Ranjith and friends on a pier at night, the lights of Kuwait City across the water" }, { alt: "Ranjith and a friend between the greenhouses of a desert farm" }],
+  },
+  {
+    slug: "saudi-arabia",
+    name: "Saudi Arabia",
+    region: "gulf",
+    headline: "“Registration number?” It’s a bicycle.",
+    story: ["The border officers needed his vehicle’s registration number, and a bicycle does not have one. A supervisor settled it. On the other side, in Al Khafji, a stranger poured him a cup of Arabic coffee."],
+    source: "His own videos, November 2026",
+    photos: [{ alt: "Ranjith smiling on his bicycle under a clear blue sky", focus: "62% 40%" }, { alt: "Ranjith with his arm around a new friend at the border" }],
+  },
+  {
+    slug: "bahrain",
+    name: "Bahrain",
+    region: "gulf",
+    headline: "The bridge he was not allowed to ride.",
+    story: ["Bicycles may not cross the King Fahd Causeway. So a friend came out, put the bicycle in his car and drove him over the sea."],
+    source: "His own videos, November 2026",
+    photos: [{ alt: "Ranjith waving from the passenger seat as a friend drives him along the coast" }, { alt: "Ranjith in his helmet in a friend’s car" }],
+  },
+  {
+    slug: "qatar",
+    name: "Qatar",
+    region: "gulf",
+    headline: "Seven kilometres an hour, into the wind.",
+    story: ["The desert wind held him to walking pace, and by afternoon he had not made 30 kilometres. It took 73 to reach the end of the day, where friends were waiting with a shawl, biryani and a bed."],
+    source: "His own videos, December 2026",
+    photos: [{ alt: "Ranjith sharing food in the desert with a man in a red and white headscarf", focus: "40% 40%" }, { alt: "Ranjith smiling inside his tent" }],
+  },
+  {
+    slug: "united-arab-emirates",
+    name: "United Arab Emirates",
+    region: "gulf",
+    headline: "Three nights in a mosque, waiting for a stamp.",
+    story: [
+      "The visa took three days. He slept in a mosque, and people from Kerala, Bangladesh and Pakistan kept him fed.",
+      "When it came, friends had already been waiting at the border for almost three hours, with breakfast. By the end of December 2026 he was in Dubai.",
+    ],
+    source: "His own videos, December 2026",
+    photos: [
+      { alt: "Ranjith laughing on his bicycle on a sunlit desert highway", focus: "62% 40%" },
+      { alt: "Ranjith in his helmet with a couple who welcomed him in Dubai" },
+      { alt: "Ranjith talking with a family at the roadside as the sun goes down" },
+    ],
   },
 ];

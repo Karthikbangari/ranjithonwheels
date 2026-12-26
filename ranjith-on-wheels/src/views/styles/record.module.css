@@ -1,0 +1,21 @@
+.years { padding: var(--space) var(--gutter); }
+.year { display: grid; grid-template-columns: minmax(0, 0.44fr) minmax(0, 1fr); gap: 0 3vw; border-top: 3px solid var(--ink); }
+.year h2 { position: sticky; top: 84px; align-self: start; padding: 18px 0; font-size: clamp(64px, 10vw, 190px); line-height: 0.9; letter-spacing: -0.04em; }
+.year li, .honours li { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.25fr) minmax(0, 0.8fr); gap: 8px 2.4vw; padding: 24px 0 34px; }
+.year li + li, .honours li + li { border-top: 1px solid var(--line); }
+.year h3, .honours h3 { margin-bottom: 8px; font-size: var(--t-sub); }
+.proof { font-size: 16px; line-height: 1.4; }
+.proof strong { display: block; width: fit-content; margin-bottom: 6px; padding: 5px 9px; font-weight: 600; box-shadow: inset 0 0 0 1px currentColor; }
+li[data-proof="press"] .proof strong { background: var(--ink); color: var(--ivory); }
+.honours { padding: clamp(80px, 9vw, 150px) var(--gutter); }
+.honours h2, .open h2 { margin-bottom: 40px; font-size: var(--t-title); }
+.honours li { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); }
+.honours li + li { border-color: var(--edge); }
+.honours .when { display: none; }
+.open { padding: clamp(80px, 9vw, 150px) var(--gutter); }
+.open li { max-width: 44em; padding: 18px 0; border-top: 1px solid var(--line); font-size: var(--t-lede); line-height: 1.38; }
+.open p { margin-top: 20px; }
+@media (max-width: 860px) {
+  .year, .year li, .honours li { grid-template-columns: minmax(0, 1fr); }
+  .year h2 { position: static; }
+}

@@ -1,0 +1,28 @@
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; border: 0; }
+.filter label { position: relative; }
+.filter input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.filter span { display: block; padding: 12px 18px; background: var(--slate); }
+.filter label:hover span { background: var(--edge); }
+.filter input:checked + span { background: var(--gold); color: var(--ink); }
+.filter input:focus-visible + span { outline: 3px solid var(--ivory); outline-offset: 3px; }
+
+/* Rows that justify themselves: each print grows in proportion to its shape. */
+.wall { --row: clamp(190px, 23vw, 430px); display: flex; flex-wrap: wrap; gap: 10px; }
+.wall::after { content: ""; flex: 10 1 var(--row); }
+.wall li { flex: var(--ratio) 1 calc(var(--ratio) * var(--row)); max-width: calc(var(--ratio) * var(--row) * 1.6); }
+.wall button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--slate); cursor: zoom-in; overflow: hidden; }
+.wall img { width: 100%; height: auto; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wall button:hover img { transform: scale(1.03); }
+.wall span { position: absolute; left: 0; bottom: 0; padding: 9px 13px; background: var(--obsidian); font-size: 16px; line-height: 1.1; }
+.wall button:focus-visible { outline: 3px solid var(--ivory); outline-offset: 3px; }
+
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--obsidian); color: var(--ivory); }
+.viewer::backdrop { background: var(--obsidian); }
+.sheet { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+.picture { position: relative; }
+.picture img { object-fit: contain; }
+.caption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 18px var(--gutter) 24px; }
+.caption p { flex: 1 1 320px; }
+.caption button { min-height: 48px; padding: 8px 18px; border: 1px solid var(--edge); background: none; font-size: 17px; cursor: pointer; }
+.caption button:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+@media (max-width: 860px) { .wall li { max-width: none; } }

@@ -1,0 +1,99 @@
+/* Two photographs in turn: the hard moment, then what lay past it. */
+.turn { --cover: var(--font-cover), var(--font-title), Georgia, serif; position: relative; background: #0b0a14; color: #fff; }
+.intro { padding: var(--space) var(--gutter) clamp(36px, 5vw, 80px); }
+.intro h2 { font-family: var(--cover); font-size: clamp(54px, 11vw, 220px); font-weight: 500; line-height: 0.9; letter-spacing: -0.04em; }
+.intro p { margin-top: 24px; max-width: 28em; font-size: var(--t-lede); }
+.stage { outline: 0; }
+.moment { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.before, .answer figure { position: relative; min-height: 70svh; margin: 0; overflow: hidden; }
+.before img, .answer img { object-fit: cover; }
+.turn figcaption { position: absolute; right: 0; bottom: 0; padding: 7px 14px; background: #0b0a14; font-size: 16px; line-height: 1.3; }
+.ask, .did { padding: clamp(30px, 5vw, 90px) var(--gutter); align-content: center; display: grid; gap: 22px; justify-items: start; }
+.mark { font-family: var(--cover); font-size: min(15vw, 130vw / var(--letters), 34svh); font-weight: 500; line-height: 0.95; letter-spacing: -0.045em; color: #ffc04a; white-space: nowrap; }
+.ask h3, .did h3, .end h3 { font-family: var(--cover); font-size: clamp(30px, 3.7vw, 72px); font-weight: 500; line-height: 1.06; max-width: 15em; text-wrap: balance; }
+.did p, .end p:not(.mark) { font-size: var(--t-lede); max-width: 31em; }
+.choices, .did button, .steps { display: none; }
+.answer { display: contents; }
+.moment .answer figure { grid-column: 2; }
+.moment .did { grid-column: 1; grid-row: 2; }
+
+.turn button { min-height: 60px; padding: 12px 30px; border: 2px solid #fff; background: #0b0a14; color: #fff; font-size: 21px; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.turn button:last-child { background: #ffc04a; border-color: #ffc04a; color: #241200; }
+.turn button:hover { background: #fff; border-color: #fff; color: #0b0a14; }
+.turn button:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+
+html:lang(te) .intro h2 { font-size: clamp(38px, 6.6vw, 130px); line-height: 1.2; letter-spacing: 0; }
+html:lang(te) .mark { font-size: min(11vw, 84vw / var(--letters), 24svh); line-height: 1.2; letter-spacing: 0; }
+html:lang(te) :is(.ask, .did, .end) h3 { font-size: clamp(25px, 2.8vw, 52px); line-height: 1.3; }
+
+[data-live] .stage { position: relative; height: 100svh; min-height: 600px; overflow: clip; }
+[data-live] .moment:not([data-on]) { display: none; }
+[data-live] .moment { position: absolute; inset: 0; display: block; }
+[data-live] .before { position: absolute; inset: 0; min-height: 0; animation: arrive 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+[data-live] .before::after, [data-live] .answer figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 10, 20, 0.94), rgba(11, 10, 20, 0.76) 40%, rgba(11, 10, 20, 0) 72%); }
+[data-live] .before img { animation: near 9s ease-out both; }
+[data-live] .turn figcaption { z-index: 1; }
+[data-live] .ask { position: absolute; inset: 0 40% 40px 0; padding-block: 90px 40px; }
+[data-live] .ask > * { animation: rise 0.8s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+[data-live] .choices { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+[data-live] .answer { position: absolute; inset: 0; display: none; }
+[data-live] [data-choice] .answer { display: block; animation: open 1.1s cubic-bezier(0.6, 0, 0.2, 1) both; background: #0b0a14; }
+[data-live] [data-choice] .ask, [data-live] [data-choice] .before figcaption { visibility: hidden; }
+[data-live] .answer figure { position: absolute; inset: 0; min-height: 0; }
+/* Turning back leaves the world in the dark, with a small round window on what was missed. */
+[data-live] [data-choice="back"] .answer figure { inset: 12svh var(--gutter) auto auto; width: min(76svh, 44vw); height: min(76svh, 44vw); border-radius: 50%; overflow: hidden; animation: fadeaway 5s 1.3s ease-in-out both; }
+[data-live] [data-choice="back"] .answer figure::after { display: none; }
+[data-live] [data-choice="back"] .answer figcaption { right: 50%; bottom: 6%; translate: 50% 0; }
+[data-live] .did { position: absolute; inset: 0 46% 40px 0; padding-block: 90px 40px; }
+[data-live] .did > * { animation: rise 0.8s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+[data-live] .did button { display: block; }
+.end { display: grid; align-content: center; justify-items: start; gap: 22px; min-height: 100%; padding: 90px var(--gutter); }
+[data-live] .end > * { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+[data-live] .steps { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 72px; display: flex; gap: 8px; max-width: 420px; }
+.steps i { flex: 1; height: 6px; background: rgba(255, 255, 255, 0.35); transition: background-color 0.4s; }
+.steps i[data-done="on"] { background: #ffc04a; }
+.steps i[data-done="back"] { background: #fff; }
+
+@media (min-aspect-ratio: 1001/1000) {
+  [data-live] .moment[data-side="right"] .ask { inset: 0 0 40px 55%; }
+  [data-live] .moment[data-side="right"] .before::after { transform: scaleX(-1); }
+  [data-live] .moment[data-side="right"] .before figcaption { right: auto; left: 0; }
+}
+@keyframes arrive { from { opacity: 0; } }
+@keyframes near { from { transform: scale(1.1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(34px); } }
+@keyframes open { from { clip-path: circle(0 at var(--ox) var(--oy)); } to { clip-path: circle(150vmax at var(--ox) var(--oy)); } }
+@keyframes fadeaway { 0%, 55% { filter: none; } to { filter: grayscale(1) brightness(0.55); } }
+
+@media (max-aspect-ratio: 1/1) {
+  .moment { grid-template-columns: minmax(0, 1fr); }
+  .moment .answer figure, .moment .did { grid-column: 1; grid-row: auto; }
+  .before, .answer figure { min-height: 60svh; }
+  .mark { font-size: min(27vw, 150vw / var(--letters)); }
+  html:lang(te) .mark { font-size: min(18vw, 100vw / var(--letters)); }
+  [data-live] .ask, [data-live] .did { inset: 0; align-content: end; padding: 90px var(--gutter) 100px; }
+  [data-live] .before::after, [data-live] .answer figure::after { background: linear-gradient(rgba(11, 10, 20, 0) 30%, rgba(11, 10, 20, 0.86) 62%); }
+  [data-live] .turn figcaption { top: 76px; bottom: auto; }
+  [data-live] [data-choice="back"] .answer figure { inset: 88px auto auto 50%; translate: -50% 0; width: min(74vw, 42svh); height: min(74vw, 42svh); }
+  [data-live] [data-choice="back"] .answer figcaption { top: auto; }
+  [data-live] .choices { flex-wrap: nowrap; width: 100%; }
+  [data-live] .choices button { flex: 1; padding: 10px; font-size: 18px; }
+}
+/* A phone on its side. */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  [data-live] .stage { min-height: 0; height: max(100svh, 340px); }
+  [data-live] .ask, [data-live] .did { gap: 8px; padding-block: 62px 0; }
+  .turn .mark { font-size: min(15vw, 24svh); }
+  .ask h3, .did h3 { font-size: 24px; }
+  html:lang(te) :is(.ask, .did) h3 { font-size: 20px; }
+  .did p { font-size: 17px; line-height: 1.35; }
+  .turn button { min-height: 48px; padding: 8px 22px; font-size: 18px; }
+  [data-live] .choices { margin-top: 2px; }
+  [data-live] .steps { bottom: 14px; }
+  .end { gap: 8px; padding-block: 60px 30px; }
+}
+/* Touch screens: no slow zooms or filters over full-screen photographs. */
+@media (pointer: coarse) {
+  [data-live] .before img { animation: none; }
+  [data-live] [data-choice="back"] .answer figure { animation: none; }
+}
