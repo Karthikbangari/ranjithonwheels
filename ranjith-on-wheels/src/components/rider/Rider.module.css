@@ -1,0 +1,9 @@
+.road { --ridden: 0; position: fixed; z-index: 15; inset: auto 0 0; height: 5px; background: rgba(6, 14, 26, 0.5); pointer-events: none; }
+.ridden { position: absolute; inset: 0; background: var(--marigold); transform: scaleX(var(--ridden)); transform-origin: 0 50%; }
+.rider { --w: 60px; position: absolute; bottom: 2px; left: 0; width: var(--w); transform: translateX(calc(var(--ridden) * (100vw - var(--w)))); }
+.rider img { width: 100%; height: auto; }
+@media (max-width: 860px) { .rider { --w: 52px; } }
+/* He rides only while the page moves, so he never covers what is being read. */
+.rider { opacity: 0; transition: opacity 0.35s; }
+.road[data-riding] .rider { opacity: 1; }
+@media print { .road { display: none; } }

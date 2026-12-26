@@ -1,0 +1,50 @@
+.track { background: #b3261c; color: #fff; }
+.stage { padding: var(--space) 0; overflow: clip; }
+.stage h2 { padding: 0 var(--gutter); font-family: var(--font-cover), var(--font-title), Georgia, serif; font-size: clamp(38px, 6.2vw, 124px); font-weight: 500; line-height: 0.96; letter-spacing: -0.035em; }
+.row { margin-top: 34px; }
+.name { padding: 0 var(--gutter) 8px; font-size: var(--t-lede); font-weight: 700; }
+.window { overflow-x: auto; }
+.strip { display: flex; gap: 14px; width: max-content; padding: 26px 14px; background: #0b0a14 repeating-linear-gradient(90deg, #0b0a14 0 12px, #f6ead6 12px 30px, #0b0a14 30px 40px) 0 7px / 100% 12px repeat-x; position: relative; }
+.strip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 7px; height: 12px; background: repeating-linear-gradient(90deg, #0b0a14 0 12px, #f6ead6 12px 30px, #0b0a14 30px 40px); }
+.strip a { position: relative; display: block; }
+.shot { position: relative; display: block; width: min(76vw, 520px); aspect-ratio: 3 / 2; overflow: hidden; }
+.shot img { object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.strip a:hover img { transform: scale(1.06); }
+.say { position: absolute; left: 0; bottom: 0; padding: 6px 14px; background: #0b0a14; font-size: 18px; line-height: 1.35; }
+.row:last-child .say { top: 0; bottom: auto; }
+.say b { color: #ffc04a; }
+.strip a:focus-visible { outline: 4px solid #ffc04a; outline-offset: -4px; z-index: 1; }
+
+[data-live] .track { height: 380svh; }
+[data-live] .stage { position: sticky; top: 0; height: 100svh; min-height: 420px; display: grid; grid-template: auto auto auto / minmax(0, 1fr); align-content: center; gap: 2.2svh; padding: 76px 0 16px; }
+[data-live] .stage h2 { font-size: min(6.2vw, 9.4svh); }
+[data-live] .row { margin: 0; }
+[data-live] .name { font-size: clamp(16px, 2.3svh, 24px); padding-bottom: 4px; }
+[data-live] .name[data-side="good"] { text-align: right; }
+[data-live] .window { overflow: visible; }
+[data-live] .strip { will-change: transform; }
+[data-live] .shot { width: auto; height: calc(33svh - 44px); min-height: 90px; }
+@media (max-width: 860px) {
+  [data-live] .stage h2 { font-size: min(10vw, 5.6svh); }
+  .say { font-size: 16px; }
+}
+html:lang(te) .stage h2 { line-height: 1.2; letter-spacing: 0; font-size: min(5.2vw, 6.6svh); }
+@media (max-width: 860px) { html:lang(te) .stage h2 { font-size: min(8.4vw, 5svh); } }
+
+/* A phone on its side. */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  [data-live] .stage { min-height: 0; padding: 4px 0; gap: 6px; }
+  [data-live] .stage h2, [data-live] .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-live] .shot { height: calc(50svh - 62px); }
+  .say { font-size: 14px; padding: 3px 8px; white-space: nowrap; max-width: 100%; overflow: hidden; }
+}
+/* Touch: native sideways swiping, nothing pinned. */
+@media (pointer: coarse), (max-aspect-ratio: 1/1) {
+  [data-live] .track { height: auto; }
+  [data-live] .stage { position: static; height: auto; min-height: 0; padding: 84px 0 70px; }
+  [data-live] .window { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+  [data-live] .strip { will-change: auto; }
+  .strip li { scroll-snap-align: center; }
+  [data-live] .shot { width: min(80vw, 62svh); height: auto; }
+  [data-live] .name { margin-top: 10px; font-size: 20px; }
+}

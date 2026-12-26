@@ -1,0 +1,27 @@
+.track { background: var(--obsidian); color: var(--ivory); }
+.stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+.photo { position: absolute; inset: 0; }
+.photo img { object-fit: cover; }
+.rim { display: none; }
+.words { position: absolute; inset: auto 0 0; padding: 190px var(--gutter) 104px; background: linear-gradient(transparent, rgba(6, 14, 26, 0.8) 62%); }
+.words h1 { font-size: min(12.4vw, 25svh); max-width: 8em; text-shadow: 0 2px 30px rgba(6, 14, 26, 0.6), 0 0 90px rgba(6, 14, 26, 0.7); }
+.track[data-long] h1 { font-size: min(8.4vw, 17svh); }
+.words p { margin-top: 14px; max-width: 30em; font-size: var(--t-lede); line-height: 1.4; }
+
+:global([data-live]) .track { --p: 0; --r: min(33svh, 25vw); --x: 70vw; --y: 45svh; --size: calc(var(--r) + var(--p) * var(--p) * 150vmax); height: 230svh; }
+:global([data-live]) .stage { position: sticky; top: 0; }
+:global([data-live]) .photo { clip-path: circle(var(--size) at var(--x) var(--y)); }
+:global([data-live]) .rim { display: block; position: absolute; left: calc(var(--x) - var(--r) * 1.12); top: calc(var(--y) - var(--r) * 1.12); width: calc(var(--r) * 2.24); height: calc(var(--r) * 2.24); fill: none; stroke: #fff; stroke-width: 0.7; opacity: calc(1 - var(--p) * 1.5); transform: scale(calc(1 + var(--p) * 2.4)) rotate(calc(var(--p) * 260deg)); }
+:global([data-live]) .rim .tyre { stroke: var(--gold); stroke-width: 5; }
+:global([data-live]) .words { background: linear-gradient(transparent, rgba(6, 14, 26, calc(var(--p) * 1.2)) 70%); }
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  :global([data-live]) .track { --r: min(40vw, 25svh); --x: 50vw; --y: 38svh; }
+  .words h1 { font-size: 17vw; }
+  .track[data-long] h1 { font-size: 12.4vw; }
+}
+:global(:lang(te)) .words h1 { font-size: min(9.4vw, 18svh); line-height: 1.15; }
+:global(:lang(te)) .track[data-long] h1 { font-size: min(6.8vw, 13svh); }
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  :global(:lang(te)) .words h1 { font-size: 13.4vw; }
+  :global(:lang(te)) .track[data-long] h1 { font-size: 10vw; }
+}

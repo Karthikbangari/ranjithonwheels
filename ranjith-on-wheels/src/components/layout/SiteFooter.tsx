@@ -1,37 +1,26 @@
 import Link from "next/link";
+import { to, type Lang } from "@/content/lang";
 import { site } from "@/content/site";
-import { primaryNavLinks } from "@/content/navigation";
-import { socialLinks } from "@/content/socials";
+import { links, support } from "@/content/site-links";
 import styles from "./SiteFooter.module.css";
 
-export function SiteFooter() {
-  const year = new Date().getFullYear();
-
+export function SiteFooter({ lang }: { lang: Lang }) {
   return (
     <footer className={styles.footer}>
-      <p className={styles.message}>{site.message}</p>
-      <div className={styles.links}>
-        <nav aria-label="Footer">
-          {primaryNavLinks.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.label}
+      <p className={styles.message}>{lang === "te" ? "కాలుష్యానికి పరిష్కారం" : site.message}</p>
+      <div className={styles.row}>
+        <p>
+          {lang === "te"
+            ? "చివరి సమాచారం: దుబాయ్, 2026 డిసెంబర్. తర్వాత ఒమన్. గమ్యం ఇంగ్లండ్."
+            : `Last heard from in ${site.latest.place}, ${site.latest.asOf}. ${site.latest.line}`}
+        </p>
+        <nav aria-label={lang === "te" ? "కింది మెనూ" : "Footer"}>
+          {[...links, support].map((link) => (
+            <Link key={link.href} href={to(lang, link.href)}>
+              {link.label[lang]}
             </Link>
           ))}
-          <Link href="/contact">Contact</Link>
         </nav>
-        <div>
-          {socialLinks.map((social) => (
-            <a key={social.id} href={social.url} rel="me noreferrer">
-              {social.label}
-            </a>
-          ))}
-        </div>
-      </div>
-      <div className={styles.meta}>
-        <span>
-          &copy; {year} {site.name}
-        </span>
-        {site.collaborationEmail ? <a href={`mailto:${site.collaborationEmail}`}>{site.collaborationEmail}</a> : null}
       </div>
     </footer>
   );

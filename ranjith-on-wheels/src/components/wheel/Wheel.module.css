@@ -1,0 +1,41 @@
+.track { background: var(--obsidian); color: var(--ivory); }
+.title { padding: var(--space) var(--gutter) 48px; }
+.title h2 { font-size: var(--t-title); }
+.title p { margin-top: 16px; font-size: var(--t-lede); }
+.rim, .plate { display: none; }
+.list { display: flex; gap: 20px; overflow-x: auto; padding: 0 var(--gutter) 40px; }
+.list li { flex: 0 0 min(74vw, 460px); }
+.list img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.list span { display: block; padding-top: 14px; font-family: var(--display); font-size: var(--t-sub); }
+.end { padding: 0 var(--gutter) var(--space); }
+.end p:first-child { font-family: var(--display); font-size: var(--t-title); line-height: 1.1; color: var(--gold); }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .track { height: 1000svh; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .title, .end { position: absolute; z-index: 2; inset: 0; display: grid; place-content: center; justify-items: center; padding: 0; text-align: center; pointer-events: none; padding-top: 68px; }
+  .title h2 { max-width: 6em; font-size: min(5.4vw, 9.4svh); }
+  .title p { max-width: 17em; font-size: min(1.4vw, 2.6svh); }
+  .title h2, .title p, .end p { background: var(--obsidian); padding: 0.1em 0.3em; margin: 0; }
+  .end { opacity: 0; }
+  .end p:first-child { font-size: min(6vw, 10.4svh); }
+  .rim { display: block; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--gold); stroke-width: 3; }
+  .rim path { stroke-width: 1.5; }
+  .list { display: block; overflow: visible; padding: 0; }
+  .list li { position: absolute; top: 0; left: 0; opacity: 0; }
+  .list a { display: block; }
+  .list a:focus-visible { outline: 4px solid var(--ivory); outline-offset: 6px; }
+  .list span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .plate { display: block; position: absolute; z-index: 3; left: 0; bottom: 0; padding: 26px 48px 40px var(--gutter); background: var(--obsidian); opacity: 0; pointer-events: none; }
+  .plate p:first-child { font-size: min(6.6vw, 12svh); font-family: var(--display); letter-spacing: -0.02em; line-height: 1.02; color: var(--gold); }
+  .plate p:last-child { margin-top: 10px; font-size: var(--t-lede); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  .track { height: 580svh; }
+  .title h2 { font-size: 8.4vw; }
+  .title p { font-size: 16px; max-width: 13em; }
+  .end p:first-child { font-size: 9vw; }
+  .end p:last-child { font-size: 15px; max-width: 15em; }
+  .plate { right: 0; padding: 22px var(--gutter) 30px; min-height: 150px; }
+  .plate p:first-child { font-size: 12vw; }
+}

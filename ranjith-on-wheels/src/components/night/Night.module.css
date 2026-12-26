@@ -1,0 +1,37 @@
+.track { --p: 1; background: #070b22; color: #fff; }
+.stage { --him: 128svh; --wide: calc(var(--him) * 0.6312); position: relative; min-height: max(100svh, 620px); overflow: hidden; background: linear-gradient(#0b1238, #2c3c86 60%, #6a74c4 112%); }
+.stars { position: absolute; inset: 0 0 30%; background-image: radial-gradient(circle, #fff 0 1px, transparent 1.6px), radial-gradient(circle, #cfe0ff 0 1px, transparent 1.4px), radial-gradient(circle, #fff 0 1.4px, transparent 2px); background-size: 137px 149px, 89px 101px, 263px 241px; background-position: 20px 30px, 60px 10px, 110px 90px; opacity: 0.7; }
+.him { position: absolute; right: calc(24vw - var(--wide) * 0.5); top: 11svh; width: var(--wide); height: var(--him); }
+.him > img { z-index: 2; }
+.last { position: absolute; left: 16.75%; top: 34.27%; width: 16.9%; height: 26%; border-radius: 50%; overflow: hidden; translate: -50% -50%; rotate: 8.6deg; }
+.last img { object-fit: cover; }
+.empty { position: absolute; left: 77.7%; top: 28.23%; width: 36.5%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; border: 4px dashed #ffc04a; background: rgba(255, 192, 74, calc(0.05 + var(--p) * 0.1)); transform: rotate(calc(var(--p) * 90deg)); }
+.words { position: relative; z-index: 3; display: grid; align-content: center; justify-items: start; gap: 24px; width: 54vw; min-height: max(100svh, 620px); padding: 90px 0 60px var(--gutter); }
+.words h2 { font-family: var(--font-cover), var(--font-title), Georgia, serif; font-size: min(6.8vw, 14svh); font-weight: 500; line-height: 0.98; letter-spacing: -0.035em; max-width: 9em; }
+html:lang(te) .words h2 { font-size: min(5vw, 10svh); line-height: 1.24; letter-spacing: 0; }
+.words p { max-width: 27em; font-size: var(--t-lede); }
+.words .ask { font-family: var(--font-cover), var(--font-title), Georgia, serif; font-size: var(--t-sub); line-height: 1.2; color: #ffc04a; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; }
+.help { padding: 16px 28px; background: #ffc04a; color: #241200; font-size: 20px; font-weight: 700; line-height: 1.25; transition: background-color 0.2s; }
+.help:hover { background: #fff; }
+[data-live] .track { height: 170svh; }
+[data-live] .stage { position: sticky; top: 0; height: max(100svh, 620px); }
+@media (max-aspect-ratio: 1/1) {
+  [data-live] .track { height: 130svh; }
+  .stage { background: linear-gradient(#17245c, #5563b4 55%); }
+  .stage { --him: min(150vw, 74svh); }
+  .him { right: auto; left: calc(50% - var(--wide) * 0.5); top: 76px; }
+  .words { width: auto; align-content: end; gap: 14px; padding: calc(76px + var(--him) * 0.46) var(--gutter) 80px; background: linear-gradient(transparent 30%, rgba(7, 11, 34, 0.94) 52%); }
+  .words h2 { font-size: min(12vw, 7svh); }
+  html:lang(te) .words h2 { font-size: min(8.6vw, 5svh); }
+}
+
+/* A phone on its side. */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .stage, .words, [data-live] .stage { min-height: 100svh; }
+  [data-live] .stage { height: 100svh; }
+  .words { gap: 8px; padding: 62px 0 16px var(--gutter); }
+  .words p { font-size: 17px; line-height: 1.35; }
+  .words .ask { font-size: 21px; }
+  .help { padding: 10px 20px; font-size: 18px; }
+}

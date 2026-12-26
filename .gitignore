@@ -20,3 +20,7 @@ ranjith-on-wheels/*.tsbuildinfo
 # Playwright
 ranjith-on-wheels/test-results/
 ranjith-on-wheels/playwright-report/
+
+# Local safety copies, too large for Git
+/ranjith-*.tgz
+/ranjith-*.tar

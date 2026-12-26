@@ -1,17 +1,12 @@
 import type { MetadataRoute } from "next";
-import { journeyCountries } from "@/content/journey";
+import { countries } from "@/content/journey";
 import { siteUrl } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/stories", "/journey", "/book", "/about", "/support", "/contact"].map((path) => ({
-    url: `${siteUrl}${path}`,
-    lastModified: new Date(),
-  }));
-
-  const countryRoutes = journeyCountries.map((country) => ({
-    url: `${siteUrl}/journey/${country.slug}`,
-    lastModified: new Date(),
-  }));
-
-  return [...staticRoutes, ...countryRoutes];
+  return ["", "/story", "/journey", "/archive", "/record", "/support", "/visa", "/contact", ...countries.map((country) => `/journey/${country.slug}`)].flatMap(
+    (path) => {
+      const languages = { en: `${siteUrl}${path}`, te: `${siteUrl}/te${path}` };
+      return Object.values(languages).map((url) => ({ url, alternates: { languages } }));
+    },
+  );
 }

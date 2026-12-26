@@ -1,0 +1,37 @@
+/* One photograph, edge to edge. Nothing on it but a sentence and a way in. */
+.closer { position: relative; background: #000; color: #fff; }
+.stage figure { position: relative; height: 78svh; overflow: hidden; }
+.stage img { object-fit: cover; }
+.stage figcaption { position: absolute; right: 0; bottom: 0; padding: 7px 14px; background: #000; font-size: 16px; }
+.press, .controls { display: none; }
+.words { padding: 40px var(--gutter); }
+.words h2 { font-family: var(--font-cover), var(--font-title), Georgia, serif; font-size: min(8vw, 15svh); font-weight: 500; line-height: 0.98; letter-spacing: -0.035em; }
+html:lang(te) .words h2 { font-size: min(5.6vw, 11svh); line-height: 1.24; letter-spacing: 0; }
+
+[data-live] .stage { position: relative; height: 100svh; min-height: 420px; overflow: hidden; }
+[data-live] .stage figure { position: absolute; inset: 0; height: auto; visibility: hidden; opacity: 0; transition: opacity 0.7s ease, visibility 0s 0.7s; }
+[data-live] .stage figure[data-on] { visibility: visible; opacity: 1; transition: opacity 0.7s ease; }
+[data-live] .stage figcaption { display: none; }
+[data-live] .stage img { transform-origin: 0 0; transition: transform 1.7s cubic-bezier(0.45, 0, 0.12, 1); }
+[data-live] .closer[data-near] figure[data-on] img { transform: translate(var(--tx), var(--ty)) scale(var(--z)); }
+[data-live] .press { position: absolute; inset: 0; display: block; cursor: zoom-in; }
+[data-live] .closer[data-near] .press { cursor: zoom-out; }
+/* The sentence stays up in the sky, so it is never written across him. */
+[data-live] .words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: start; padding: 104px var(--gutter) 48px; background: linear-gradient(rgba(0, 0, 0, 0.5), transparent 38%, transparent 66%, rgba(0, 0, 0, 0.7)); pointer-events: none; }
+[data-live] .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; pointer-events: auto; }
+.controls > div { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.controls button { min-height: 48px; padding: 0; border: 0; background: none; color: #fff; font-size: 18px; font-weight: 600; cursor: pointer; }
+.controls [aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-color: #ffc04a; }
+.controls .come { min-width: 9.5em; min-height: 56px; padding: 10px 26px; background: #ffc04a; color: #241200; font-size: 20px; font-weight: 700; }
+.controls .come:hover { background: #fff; }
+.controls button:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+
+@media (max-aspect-ratio: 1/1) {
+  .words h2 { font-size: 13vw; }
+  html:lang(te) .words h2 { font-size: 9vw; }
+  [data-live] .words { padding-bottom: 64px; }
+  [data-live] .controls { width: 100%; }
+  .controls > div { gap: 0 18px; }
+  .controls .come { width: 100%; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { [data-live] .stage { min-height: 0; } [data-live] .words { padding: 68px var(--gutter) 20px; } }
