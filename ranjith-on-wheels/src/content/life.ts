@@ -42,11 +42,13 @@ export const life: Chapter[] = [
     ],
   },
   {
+    // The cause of the accident is the owner's correction (27 December 2026). The
+    // manuscript (PDF p. 39) blames a drunk truck driver: do not put that back.
     id: "bed",
     mark: { en: "5 months", te: "5 నెలలు" },
     title: { en: "In bed", te: "మంచం మీద" },
     text: [
-      { en: "On a motorbike trip to see India at last, a drunk truck driver hit him. He had several fractures and an operation. The business failed while he lay there, and he borrowed money to go on paying his staff. He cleared every debt, then closed the doors.", te: "ఎట్టకేలకు ఇండియా చూద్దామని బైక్ మీద బయలుదేరితే, తాగిన లారీ డ్రైవర్ ఢీకొట్టాడు. చాలా చోట్ల ఎముకలు విరిగాయి, ఆపరేషన్ జరిగింది. మంచం మీద ఉండగానే వ్యాపారం దెబ్బతింది. అప్పు చేసి మరీ సిబ్బందికి జీతాలు ఇస్తూ వచ్చాడు. అన్ని అప్పులూ తీర్చాకే తలుపులు మూసేశాడు." },
+      { en: "At last he set out by motorbike to see India. On the way, rain had brought a landslide down and left rocks on the road. With water running over his helmet he could not see them. He rode into them and fell. He had several fractures and an operation. The business failed while he lay there, and he borrowed money to go on paying his staff. He cleared every debt, then closed the doors.", te: "ఎట్టకేలకు ఇండియా చూద్దామని బైక్ మీద బయలుదేరాడు. దారిలో వానకు కొండచరియలు విరిగి, రోడ్డు మీద రాళ్లు పడి ఉన్నాయి. హెల్మెట్ మీద వాన నీళ్లతో అవి కనిపించలేదు. వాటి మీదకు ఎక్కించి కింద పడ్డాడు. చాలా చోట్ల ఎముకలు విరిగాయి, ఆపరేషన్ జరిగింది. మంచం మీద ఉండగానే వ్యాపారం దెబ్బతింది. అప్పు చేసి మరీ సిబ్బందికి జీతాలు ఇస్తూ వచ్చాడు. అన్ని అప్పులూ తీర్చాకే తలుపులు మూసేశాడు." },
     ],
   },
   {

@@ -62,10 +62,10 @@ export const days: Day[] = [
     id: "bed",
     light: "#aeb7c2",
     mark: { en: "5 months", te: "5 నెలలు" },
-    title: { en: "A drunk driver hit him", te: "తాగిన డ్రైవర్ ఢీకొట్టాడు" },
+    title: { en: "Rocks on a rainy road", te: "వానలో రోడ్డు మీద రాళ్లు" },
     text: {
-      en: "He lay in bed with broken bones while his business failed. He borrowed money to go on paying his staff. He cleared every debt, then closed the doors.",
-      te: "విరిగిన ఎముకలతో మంచం మీద ఉండగా వ్యాపారం దెబ్బతింది. అప్పు చేసి మరీ సిబ్బందికి జీతాలు ఇచ్చాడు. అన్ని అప్పులూ తీర్చాకే తలుపులు మూసేశాడు.",
+      en: "A landslide had left rocks on the road, and rain on his helmet hid them. He hit them and fell. He lay in bed with broken bones while his business failed, and borrowed money to go on paying his staff.",
+      te: "కొండచరియలు విరిగి రోడ్డు మీద రాళ్లు పడ్డాయి. హెల్మెట్ మీద వాన నీళ్లతో అవి కనిపించలేదు. రాళ్లకు తగిలి బైక్ మీద నుంచి పడ్డాడు. విరిగిన ఎముకలతో మంచం మీద ఉండగా వ్యాపారం దెబ్బతింది. అయినా అప్పు చేసి సిబ్బందికి జీతాలు ఇచ్చాడు.",
     },
     photo: { src: "/media/story/motorbike.jpg", alt: "A young Ranjith leaning along his motorcycle at night", focus: "50% 40%" },
   },

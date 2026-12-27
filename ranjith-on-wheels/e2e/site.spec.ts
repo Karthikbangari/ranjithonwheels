@@ -73,7 +73,7 @@ test("one day: dawn, the cover, then the stone, forwards and back", async ({ pag
   await go(3.2);
   await expect(stage).toHaveAttribute("data-scene", "cover");
   // How far down (in screens) each day stands still.
-  const stops: [number, string][] = [[5.3, "Every hard day"], [6.5, "borrowed uniform"], [7.6, "bus fare"], [8.8, "made it"], [9.9, "drunk driver"], [11.1, "father"], [12.2, "Now live"], [13.6, "Made under pressure"]];
+  const stops: [number, string][] = [[5.3, "Every hard day"], [6.5, "borrowed uniform"], [7.6, "bus fare"], [8.8, "made it"], [9.9, "rainy road"], [11.1, "father"], [12.2, "Now live"], [13.6, "Made under pressure"]];
   for (const [screens, words] of [...stops, stops[1]]) {
     await go(screens);
     await expect(stage.locator("[data-on]")).toHaveCount(1);
